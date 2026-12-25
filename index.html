@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>האתר שלי</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        min-height: 100dvh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .background {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: #000;
+        isolation: isolate;
+      }
+
+      /* Slow, dark smoke-like light drifting behind everything */
+      .glow {
+        position: absolute;
+        width: 72vmax;
+        height: 72vmax;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: .52;
+        will-change: transform;
+      }
+      .glow-one {
+        top: -38vmax;
+        right: -24vmax;
+        background: radial-gradient(circle, rgba(88, 92, 110, .72) 0%, rgba(32, 34, 44, .38) 38%, rgba(0,0,0,0) 70%);
+        animation: drift-one 22s ease-in-out infinite alternate;
+      }
+      .glow-two {
+        bottom: -42vmax;
+        left: -28vmax;
+        background: radial-gradient(circle, rgba(62, 66, 82, .66) 0%, rgba(24, 26, 34, .34) 42%, rgba(0,0,0,0) 72%);
+        animation: drift-two 27s ease-in-out infinite alternate;
+      }
+      .glow-three {
+        top: 34%;
+        left: 38%;
+        width: 48vmax;
+        height: 48vmax;
+        opacity: .28;
+        background: radial-gradient(circle, rgba(120, 124, 140, .5) 0%, rgba(0,0,0,0) 68%);
+        animation: drift-three 18s ease-in-out infinite alternate;
+      }
+
+      /* Fine moving grain / dust over the black */
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: .9;
+      }
+
+      /* A very subtle moving sheen so the black itself feels alive */
+      .sheen {
+        position: absolute;
+        inset: -60%;
+        background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.045) 48%, transparent 58%);
+        animation: sheen 14s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,.78) 100%);
+      }
+
+      @keyframes drift-one {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to   { transform: translate3d(-16vmax, 13vmax, 0) scale(1.16); }
+      }
+      @keyframes drift-two {
+        from { transform: translate3d(0, 0, 0) scale(1.08); }
+        to   { transform: translate3d(18vmax, -12vmax, 0) scale(.94); }
+      }
+      @keyframes drift-three {
+        from { transform: translate3d(-8vmax, -4vmax, 0) scale(.9); }
+        to   { transform: translate3d(10vmax, 7vmax, 0) scale(1.18); }
+      }
+      @keyframes sheen {
+        0%, 100% { transform: translate3d(-18%, -8%, 0); }
+        50%      { transform: translate3d(18%, 8%, 0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .glow, .sheen { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background" aria-hidden="true">
+      <div class="glow glow-one"></div>
+      <div class="glow glow-two"></div>
+      <div class="glow glow-three"></div>
+      <canvas id="dust"></canvas>
+      <div class="sheen"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById('dust');
+        var ctx = canvas.getContext('2d');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var particles = [];
+        var width = 0;
+        var height = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seed();
+          if (reduced) draw();
+        }
+
+        function seed() {
+          var count = Math.max(55, Math.min(150, Math.floor(width * height / 14000)));
+          particles = [];
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 1.6 + 0.35,
+              vx: (Math.random() - 0.5) * 0.22,
+              vy: -(Math.random() * 0.28 + 0.06),
+              alpha: Math.random() * 0.5 + 0.12,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        function draw(time) {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            if (!reduced) {
+              p.x += p.vx + Math.sin((time || 0) / 2400 + p.phase) * 0.08;
+              p.y += p.vy;
+              if (p.y < -4) { p.y = height + 4; p.x = Math.random() * width; }
+              if (p.x < -4) p.x = width + 4;
+              if (p.x > width + 4) p.x = -4;
+            }
+            var twinkle = reduced ? 1 : 0.72 + Math.sin((time || 0) / 900 + p.phase) * 0.28;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(235, 238, 245,' + (p.alpha * twinkle).toFixed(3) + ')';
+            ctx.fill();
+          }
+          if (!reduced) requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        if (!reduced) requestAnimationFrame(draw);
+      })();
+    </script>
+  </body>
+</html>
