@@ -198,6 +198,34 @@
         background: var(--lime);
         box-shadow: 0 0 14px rgba(168,255,77,.9);
       }
+      .topbar, .option-btn {
+        transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, transform .18s ease, filter .18s ease;
+      }
+      .option-btn:hover { filter: brightness(1.18); transform: translateY(-1px); }
+      .option-btn:active { transform: translateY(0) scale(.98); }
+
+      /* Opening screen: black, with only the GAME option at the top */
+      body.is-home .topbar {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      body.is-home .options-label,
+      body.is-home .top-status { display: none; }
+      body.is-home .option-btn {
+        padding: 13px 24px;
+        border-radius: 16px;
+        font-size: 1.08rem;
+        letter-spacing: .16em;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 34px rgba(53,224,255,.16);
+      }
+      @keyframes view-in {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .view-in { animation: view-in .45s ease both; }
 
       /* ---------- Games hub ---------- */
       .hero {
@@ -921,12 +949,12 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .glow, .sheen, .preview-ball { animation: none; }
-        .game-card, .play-btn, .card-inner { transition: none; }
+        .glow, .sheen, .preview-ball, .view-in { animation: none; }
+        .game-card, .play-btn, .card-inner, .topbar, .option-btn { transition: none; }
       }
     </style>
   </head>
-  <body>
+  <body class="is-home">
     <div class="background" aria-hidden="true">
       <div class="glow glow-one"></div>
       <div class="glow glow-two"></div>
@@ -940,24 +968,24 @@
       <nav class="topbar" aria-label="אופציות האתר">
         <div class="options">
           <span class="options-label">אופציות</span>
-          <button class="option-btn" type="button" id="gamesOption" aria-current="page">
+          <button class="option-btn" type="button" id="gamesOption" aria-expanded="false" aria-controls="hubView" aria-label="פתח את המשחקים">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7.2 8h9.6a5 5 0 0 1 4.9 6.1l-.7 2.7a2.7 2.7 0 0 1-4.7 1.2L14.7 16H9.3l-1.6 2a2.7 2.7 0 0 1-4.7-1.2l-.7-2.7A5 5 0 0 1 7.2 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
               <path d="M7.5 11v4M5.5 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               <circle cx="16.4" cy="11.6" r="1" fill="currentColor"/>
               <circle cx="18.6" cy="14" r="1" fill="currentColor"/>
             </svg>
-            Games
+            GAME
           </button>
         </div>
         <div class="top-status"><span class="status-dot" aria-hidden="true"></span>3 משחקים מוכנים</div>
       </nav>
 
-      <!-- Games hub -->
-      <section id="hubView">
+      <!-- Games hub: opens from the GAME option at the top -->
+      <section id="hubView" hidden>
         <div class="hero">
           <div>
-            <h1><span class="grad">Games</span></h1>
+            <h1><span class="grad">GAME</span></h1>
             <p>בחר משחק והתחל לשחק מיד — שובר לבנים מהיר, נחש ניאון ממכר ומשחק זיכרון עם שלוש רמות קושי.</p>
           </div>
           <aside class="best-panel" aria-label="השיאים שלי">
@@ -1065,7 +1093,7 @@
       <section id="gameView" class="game-screen" hidden>
         <div class="game-head">
           <div class="game-title-wrap">
-            <button class="back-btn" type="button" id="backBtn">→ Games</button>
+            <button class="back-btn" type="button" id="backBtn">→ GAME</button>
             <div>
               <h2 id="gameTitle">משחק</h2>
               <p id="gameSubtitle"></p>
@@ -1186,6 +1214,8 @@
 
         var hubView = $('hubView');
         var gameView = $('gameView');
+        var gamesOption = $('gamesOption');
+        var currentView = 'home';
         var currentGame = null;
         var activeRaf = null;
         var soundOn = true;
@@ -1317,19 +1347,48 @@
                        (currentGame === 'snake' && snake.state === 'paused');
           btn.textContent = paused ? 'המשך' : 'השהה';
         }
+        function setGameOption(expanded, label, current) {
+          gamesOption.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          gamesOption.setAttribute('aria-label', label);
+          if (current) gamesOption.setAttribute('aria-current', 'page');
+          else gamesOption.removeAttribute('aria-current');
+        }
+        function replayEnter(view) {
+          view.classList.remove('view-in');
+          void view.offsetWidth;
+          view.classList.add('view-in');
+        }
+        function showHome() {
+          stopLoops();
+          currentView = 'home';
+          currentGame = null;
+          gameView.hidden = true;
+          hubView.hidden = true;
+          document.body.classList.add('is-home');
+          setGameOption(false, 'פתח את המשחקים', false);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
         function showHub() {
           stopLoops();
+          currentView = 'hub';
           currentGame = null;
           gameView.hidden = true;
           hubView.hidden = false;
+          document.body.classList.remove('is-home');
+          setGameOption(true, 'סגור וחזור למסך השחור', true);
           updateHubBests();
+          replayEnter(hubView);
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
         function openGame(game) {
           stopLoops();
+          currentView = 'game';
           currentGame = game;
           hubView.hidden = true;
           gameView.hidden = false;
+          document.body.classList.remove('is-home');
+          setGameOption(true, 'חזור לרשימת המשחקים', true);
+          replayEnter(gameView);
           $('gameTitle').textContent = gameInfo[game].title;
           $('gameSubtitle').textContent = gameInfo[game].subtitle;
           $('howList').innerHTML = gameInfo[game].how.map(function (item) {
@@ -2295,7 +2354,10 @@
             openGame(btn.getAttribute('data-open-game'));
           });
         });
-        $('gamesOption').addEventListener('click', showHub);
+        gamesOption.addEventListener('click', function () {
+          if (currentView === 'hub') showHome();
+          else showHub();
+        });
         $('backBtn').addEventListener('click', showHub);
         $('restartBtn').addEventListener('click', function () {
           if (currentGame === 'breakout') {
