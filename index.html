@@ -881,6 +881,618 @@
       }
       .memory-card:not(.flipped):hover .card-inner { transform: translateY(-3px); }
 
+
+      /* ---------- Zazim! (workouts) ---------- */
+      .option-btn.zazim-option {
+        border-color: rgba(168, 255, 77, .5);
+        background: linear-gradient(135deg, rgba(168,255,77,.2), rgba(255,77,141,.2));
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 24px rgba(168,255,77,.12);
+        letter-spacing: 0;
+      }
+      body.is-home .option-btn.zazim-option {
+        letter-spacing: 0;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 34px rgba(168,255,77,.16);
+      }
+      .zz-wrap {
+        width: min(640px, 100%);
+        margin: 0 auto;
+        padding-top: 28px;
+      }
+      .zz-header {
+        border-radius: 32px;
+        padding: 26px 22px;
+        text-align: center;
+        color: #fff;
+        background: linear-gradient(135deg, #2563eb, #7c3aed 55%, #ec4899);
+        box-shadow: var(--shadow);
+      }
+      .zz-header h1, .zz-header h2 {
+        margin: 0;
+        font-size: clamp(2.6rem, 9vw, 3.4rem);
+        font-weight: 900;
+        line-height: 1.05;
+      }
+      .zz-header p {
+        margin: 10px 0 0;
+        font-weight: 600;
+        color: rgba(255,255,255,.95);
+        line-height: 1.55;
+      }
+      .zz-header.camera {
+        background: linear-gradient(135deg, #ec4899, #f97316 60%, #facc15);
+      }
+      .zz-header.camera h2 { font-size: clamp(2rem, 7vw, 2.6rem); }
+      .zz-header .zz-big-emoji {
+        display: block;
+        font-size: 4rem;
+        line-height: 1.1;
+      }
+      .zz-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .zz-stat {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 16px 8px;
+        text-align: center;
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+      }
+      .zz-stat .zz-stat-emoji { font-size: 1.9rem; line-height: 1.1; }
+      .zz-stat .zz-stat-num {
+        margin-top: 4px;
+        font-size: 1.7rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .zz-stat .zz-stat-label {
+        color: var(--muted);
+        font-size: .92rem;
+        font-weight: 700;
+      }
+      .zz-notice {
+        margin: 16px 0 0;
+        border-radius: 18px;
+        padding: 13px 16px;
+        text-align: center;
+        font-weight: 800;
+        background: #ecfccb;
+        color: #365314;
+      }
+      .zz-camera-cta {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 32px;
+        padding: 22px 20px;
+        text-align: center;
+        color: #fff;
+        background: linear-gradient(135deg, #ec4899, #f97316 60%, #facc15);
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: transform .18s ease, filter .18s ease;
+      }
+      .zz-camera-cta:hover { filter: brightness(1.06); transform: translateY(-2px); }
+      .zz-camera-cta:active { transform: scale(.98); }
+      .zz-camera-cta .zz-cta-title {
+        display: block;
+        font-size: clamp(1.7rem, 6vw, 2.1rem);
+        font-weight: 900;
+      }
+      .zz-camera-cta .zz-cta-sub {
+        display: block;
+        margin-top: 5px;
+        font-weight: 700;
+        color: rgba(255,255,255,.95);
+        line-height: 1.5;
+      }
+      .zz-h2 {
+        margin: 26px 0 0;
+        font-size: 1.35rem;
+        font-weight: 900;
+      }
+      .zz-exercises {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .zz-exercise {
+        border: 0;
+        border-radius: 24px;
+        padding: 18px 12px;
+        text-align: center;
+        color: #172554;
+        cursor: pointer;
+        box-shadow: 0 14px 34px rgba(0,0,0,.32);
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .zz-exercise:hover { transform: translateY(-3px); }
+      .zz-exercise:active { transform: scale(.97); }
+      .zz-exercise.selected { box-shadow: 0 0 0 4px #7c3aed, 0 14px 34px rgba(0,0,0,.32); }
+      .zz-exercise .zz-ex-emoji { display: block; font-size: 2.5rem; line-height: 1.15; }
+      .zz-exercise .zz-ex-name {
+        display: block;
+        margin-top: 8px;
+        font-weight: 900;
+        line-height: 1.3;
+      }
+      .zz-exercise .zz-ex-how {
+        display: block;
+        margin-top: 4px;
+        font-size: .8rem;
+        font-weight: 600;
+        line-height: 1.4;
+        opacity: .75;
+      }
+      .zz-times {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 14px;
+      }
+      .zz-time {
+        border: 2px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 11px 20px;
+        background: var(--panel-strong);
+        color: var(--text);
+        font-weight: 900;
+        cursor: pointer;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .zz-time:active { transform: scale(.95); }
+      .zz-time.selected {
+        background: #7c3aed;
+        border-color: #ddd6fe;
+        color: #fff;
+        box-shadow: 0 0 0 3px rgba(221,214,254,.45);
+      }
+      .zz-start {
+        display: block;
+        width: 100%;
+        margin-top: 24px;
+        border: 0;
+        border-radius: 999px;
+        padding: 20px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #d9f99d, #a3e635);
+        color: #365314;
+        box-shadow: 0 16px 40px rgba(163,230,53,.22);
+        cursor: pointer;
+        transition: transform .15s ease, filter .15s ease;
+      }
+      .zz-start:hover { filter: brightness(1.05); }
+      .zz-start:active { transform: scale(.98); }
+      .zz-start:disabled { opacity: .4; cursor: default; }
+      .zz-plain-btn {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        padding: 14px 18px;
+        background: var(--panel-strong);
+        color: var(--text);
+        font-weight: 900;
+        cursor: pointer;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .zz-plain-btn:hover { background: rgba(255,255,255,.1); }
+      .zz-plain-btn:active { transform: scale(.98); }
+      .zz-plain-btn:disabled { opacity: .4; cursor: default; }
+      .zz-history { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+      .zz-history li {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 13px 16px;
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+      }
+      .zz-history .zz-hist-emoji { font-size: 1.9rem; line-height: 1; }
+      .zz-history .zz-hist-main { flex: 1; min-width: 0; }
+      .zz-history .zz-hist-name {
+        display: block;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .zz-history .zz-hist-when {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: .9rem;
+        font-weight: 600;
+      }
+      .zz-history .zz-hist-badge {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 5px 12px;
+        background: #ecfccb;
+        color: #365314;
+        font-size: .9rem;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .zz-empty {
+        margin: 14px 0 0;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px 18px;
+        text-align: center;
+        color: var(--muted);
+        font-weight: 600;
+        background: var(--panel);
+      }
+      .zz-safety {
+        margin: 30px 0 0;
+        border: 1px solid #fed7aa;
+        border-radius: 24px;
+        padding: 16px 18px;
+        background: #fff7ed;
+        color: #7c2d12;
+        font-size: .94rem;
+        font-weight: 600;
+        line-height: 1.65;
+      }
+      .zz-delete {
+        display: block;
+        width: 100%;
+        margin-top: 18px;
+        border: 2px solid rgba(254,202,202,.55);
+        border-radius: 999px;
+        padding: 14px 18px;
+        background: transparent;
+        color: #fca5a5;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .zz-delete.confirm {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #fff;
+        box-shadow: 0 14px 36px rgba(220,38,38,.3);
+      }
+      /* Timer */
+      .zz-ring-wrap {
+        position: relative;
+        width: 260px;
+        height: 260px;
+        max-width: 82vw;
+        aspect-ratio: 1;
+        margin: 26px auto 0;
+      }
+      .zz-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+      .zz-ring-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .zz-clock {
+        font-size: 3.9rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        direction: ltr;
+      }
+      .zz-clock-sub {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: .95rem;
+        font-weight: 700;
+      }
+      .zz-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .zz-row-2 .zz-plain-btn { margin-top: 0; }
+      .zz-pause-btn, .zz-resume-btn, .zz-stop-btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 17px 14px;
+        font-size: 1.12rem;
+        font-weight: 900;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 14px 34px rgba(0,0,0,.35);
+        transition: transform .15s ease, filter .15s ease;
+      }
+      .zz-pause-btn { background: #ff6b57; }
+      .zz-resume-btn { background: #65a30d; }
+      .zz-stop-btn { background: #ff6b57; width: 100%; margin-top: 12px; }
+      .zz-pause-btn:active, .zz-resume-btn:active, .zz-stop-btn:active { transform: scale(.97); }
+      .zz-resume-btn:disabled { opacity: .4; cursor: default; }
+      .zz-done-btn {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 999px;
+        padding: 18px;
+        font-size: 1.3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #d9f99d, #a3e635);
+        color: #365314;
+        box-shadow: 0 16px 40px rgba(163,230,53,.22);
+        cursor: pointer;
+        transition: transform .15s ease;
+      }
+      .zz-done-btn:active { transform: scale(.98); }
+      .zz-done-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
+      .zz-hint {
+        margin: 10px 0 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: .92rem;
+        font-weight: 600;
+      }
+      /* Camera challenge */
+      .zz-levels { display: grid; gap: 12px; margin-top: 16px; }
+      .zz-level {
+        border: 0;
+        border-radius: 32px;
+        padding: 22px 18px;
+        text-align: center;
+        color: #172554;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: transform .15s ease, filter .15s ease;
+      }
+      .zz-level:hover { filter: brightness(1.04); transform: translateY(-2px); }
+      .zz-level:active { transform: scale(.98); }
+      .zz-level .zz-level-title { display: block; font-size: 1.9rem; font-weight: 900; }
+      .zz-level .zz-level-desc {
+        display: block;
+        margin-top: 5px;
+        font-weight: 700;
+        opacity: .8;
+      }
+      .zz-center-title {
+        margin: 26px 0 0;
+        text-align: center;
+        font-size: 1.9rem;
+        font-weight: 900;
+      }
+      .zz-card {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        padding: 26px 20px;
+        text-align: center;
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+      }
+      .zz-card .zz-card-emoji { display: block; font-size: 4.4rem; line-height: 1.15; }
+      .zz-card .zz-card-title { margin-top: 10px; font-size: 1.9rem; font-weight: 900; line-height: 1.25; }
+      .zz-card .zz-card-sub {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-weight: 600;
+        line-height: 1.55;
+      }
+      .zz-card .zz-card-hint {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: .92rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .zz-level-pill {
+        display: inline-block;
+        margin-top: 10px;
+        border: 1px solid rgba(221,214,254,.5);
+        border-radius: 999px;
+        padding: 4px 13px;
+        background: rgba(124,58,237,.22);
+        color: #ddd6fe;
+        font-size: .92rem;
+        font-weight: 900;
+      }
+      .zz-privacy {
+        margin: 16px 0 0;
+        border: 1px solid #bef264;
+        border-radius: 24px;
+        padding: 16px 18px;
+        text-align: center;
+        background: #ecfccb;
+        color: #365314;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .zz-counter { text-align: center; margin-top: 16px; }
+      .zz-counter-num {
+        display: inline-block;
+        font-size: 4.6rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .zz-counter-of {
+        color: var(--muted);
+        font-size: 1.5rem;
+        font-weight: 900;
+        margin-inline-start: 10px;
+      }
+      .zz-progress {
+        width: min(380px, 100%);
+        height: 16px;
+        margin: 14px auto 0;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255,255,255,.12);
+      }
+      .zz-progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #a3e635, #22c55e);
+        transition: width .3s ease;
+      }
+      .zz-star-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3px;
+        margin-top: 10px;
+        font-size: 1.1rem;
+      }
+      .zz-star-row .dim { opacity: .25; filter: grayscale(1); }
+      .zz-video-box {
+        position: relative;
+        margin: 16px auto 0;
+        overflow: hidden;
+        border-radius: 32px;
+        background: #000;
+        box-shadow: var(--shadow);
+      }
+      .zz-video-box video, .zz-video-box canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: scaleX(-1);
+      }
+      .zz-video-box video { object-fit: cover; }
+      .zz-video-box canvas { pointer-events: none; }
+      .zz-video-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px;
+        text-align: center;
+        color: #fff;
+        background: rgba(0,0,0,.7);
+      }
+      .zz-video-overlay .zz-vo-emoji { font-size: 3.2rem; }
+      .zz-video-overlay .zz-vo-title { font-size: 1.2rem; font-weight: 900; }
+      .zz-video-overlay .zz-vo-sub { font-size: .92rem; font-weight: 600; color: rgba(255,255,255,.85); }
+      .zz-video-status {
+        position: absolute;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        padding: 9px 14px;
+        text-align: center;
+        color: #fff;
+        background: rgba(0,0,0,.55);
+        font-weight: 900;
+      }
+      .zz-live-title {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 1.55rem;
+        font-weight: 900;
+      }
+      .zz-live-hint {
+        margin: 8px 0 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: .92rem;
+        font-weight: 700;
+      }
+      .zz-manual-msg {
+        margin: 16px 0 0;
+        border: 1px solid #fed7aa;
+        border-radius: 18px;
+        padding: 13px 16px;
+        text-align: center;
+        background: #fff7ed;
+        color: #7c2d12;
+        font-weight: 700;
+        line-height: 1.55;
+      }
+      .zz-big-count-btn {
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+        border: 0;
+        border-radius: 999px;
+        padding: 24px;
+        font-size: 1.9rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #d9f99d, #a3e635);
+        color: #365314;
+        box-shadow: 0 16px 40px rgba(163,230,53,.22);
+        cursor: pointer;
+        transition: transform .12s ease;
+      }
+      .zz-big-count-btn:active { transform: scale(.97); }
+      .zz-ghost-btn {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 999px;
+        padding: 13px 16px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .zz-ghost-btn:active { transform: scale(.98); }
+      .zz-row-2 .zz-ghost-btn { margin-top: 0; }
+      .zz-confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .zz-confetti span {
+        position: absolute;
+        top: 0;
+        animation: zz-confetti-fall 2.6s ease-in forwards;
+      }
+      @keyframes zz-confetti-fall {
+        0% { transform: translateY(-8vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(72vh) rotate(340deg); opacity: 0; }
+      }
+      @keyframes zz-pop {
+        0% { transform: scale(.92); }
+        55% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      .zz-pop { animation: zz-pop .35s ease-out; }
+      @keyframes zz-bounce-soft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .zz-bounce { animation: zz-bounce-soft 1.6s ease-in-out infinite; }
+      @media (max-width: 620px) {
+        .top-status { display: none; }
+        .zz-wrap { padding-top: 20px; }
+        .options { gap: 8px; }
+        .option-btn { padding: 10px 13px; }
+        body.is-home .option-btn { padding: 12px 18px; font-size: 1rem; }
+        .zz-clock { font-size: 3.3rem; }
+        .zz-counter-num { font-size: 4rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .zz-pop, .zz-bounce, .zz-confetti span { animation: none; }
+        .zz-confetti { display: none; }
+        .zz-camera-cta, .zz-exercise, .zz-level, .zz-start { transition: none; }
+      }
+
       @media (max-width: 900px) {
         .hero { grid-template-columns: 1fr; align-items: start; padding-top: 38px; }
         .games-grid { grid-template-columns: 1fr; }
@@ -977,8 +1589,14 @@
             </svg>
             GAME
           </button>
+          <button class="option-btn zazim-option" type="button" id="zazimOption" aria-expanded="false" aria-controls="zazimView" aria-label="פתח את זזים">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            זזים!
+          </button>
         </div>
-        <div class="top-status"><span class="status-dot" aria-hidden="true"></span>3 משחקים מוכנים</div>
+        <div class="top-status"><span class="status-dot" aria-hidden="true"></span><span id="topStatusText">3 משחקים מוכנים</span></div>
       </nav>
 
       <!-- Games hub: opens from the GAME option at the top -->
@@ -1187,6 +1805,110 @@
           </aside>
         </div>
       </section>
+
+      <!-- Zazim! workouts: opens from the זזים option at the top -->
+      <section id="zazimView" hidden>
+        <div class="zz-wrap">
+          <!-- Zazim home -->
+          <div id="zzHome">
+            <header class="zz-header">
+              <h1>זזים! <span aria-hidden="true">⚡</span></h1>
+              <p>בוחרים תרגיל, מפעילים טיימר או אתגר מצלמה ואוספים כוכבים</p>
+            </header>
+
+            <section class="zz-stats" aria-label="ההישגים שלי">
+              <div class="zz-stat">
+                <div class="zz-stat-emoji" aria-hidden="true">⭐</div>
+                <div class="zz-stat-num" id="zzStars">0</div>
+                <div class="zz-stat-label">כוכבים</div>
+              </div>
+              <div class="zz-stat">
+                <div class="zz-stat-emoji" aria-hidden="true">🎯</div>
+                <div class="zz-stat-num" id="zzToday">0</div>
+                <div class="zz-stat-label">משימות היום</div>
+              </div>
+              <div class="zz-stat">
+                <div class="zz-stat-emoji" aria-hidden="true">🔥</div>
+                <div class="zz-stat-num" id="zzStreak">0</div>
+                <div class="zz-stat-label">ימים ברצף</div>
+              </div>
+            </section>
+
+            <p class="zz-notice" id="zzNotice" role="status" hidden></p>
+
+            <button class="zz-camera-cta" type="button" id="zzOpenCamera">
+              <span class="zz-cta-title">📸 אתגר מצלמה</span>
+              <span class="zz-cta-sub">בוחרים רמה — קל, בינוני או קשה — והמצלמה סופרת את החזרות שלכם!</span>
+            </button>
+
+            <h2 class="zz-h2">בוחרים תרגיל 👇</h2>
+            <div class="zz-exercises" id="zzExercises" role="group" aria-label="בחירת תרגיל"></div>
+
+            <section aria-label="בחירת זמן">
+              <h2 class="zz-h2" id="zzTimeTitle">כמה זמן?</h2>
+              <div class="zz-times" id="zzTimes" role="group" aria-label="זמנים לתרגיל"></div>
+            </section>
+
+            <button class="zz-start" type="button" id="zzStartBtn">מתחילים! 🚀</button>
+            <button class="zz-plain-btn" type="button" id="zzVoiceBtn">🔊 בדיקת קול</button>
+
+            <section aria-label="המשימות שהשלמתי">
+              <h2 class="zz-h2">המשימות שהשלמתי 🏅</h2>
+              <div id="zzHistoryWrap"></div>
+            </section>
+
+            <p class="zz-safety">⚠️ לפני שמתחילים: חימום קצר, מקום פנוי ומים בהישג יד. אם משהו כואב, יש סחרחורת או קשה לנשום, עוצרים מיד ומספרים למבוגר.</p>
+
+            <button class="zz-delete" type="button" id="zzDeleteBtn">מחיקת כל הנתונים</button>
+          </div>
+
+          <!-- Zazim timer -->
+          <div id="zzTimer" hidden>
+            <header class="zz-header">
+              <span class="zz-big-emoji zz-bounce" id="zzRunEmoji" aria-hidden="true">🧱</span>
+              <h2 id="zzRunName">פלאנק</h2>
+              <p id="zzRunHow"></p>
+            </header>
+
+            <div class="zz-ring-wrap">
+              <svg viewBox="0 0 260 260" aria-hidden="true">
+                <defs>
+                  <linearGradient id="zzRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb" />
+                    <stop offset="55%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+                <circle cx="130" cy="130" r="121" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18" />
+                <circle id="zzRing" cx="130" cy="130" r="121" fill="none" stroke="url(#zzRingGrad)" stroke-width="18" stroke-linecap="round" style="transition: stroke-dashoffset .25s linear" />
+              </svg>
+              <div class="zz-ring-center">
+                <div class="zz-clock" id="zzClock">0:15</div>
+                <div class="zz-clock-sub" id="zzClockSub"></div>
+              </div>
+            </div>
+
+            <div class="zz-row-2">
+              <button class="zz-pause-btn" type="button" id="zzPauseBtn">⏸ עצירה</button>
+              <button class="zz-resume-btn" type="button" id="zzResumeBtn" hidden>▶ ממשיכים</button>
+              <button class="zz-plain-btn" type="button" id="zzBackBtn">חזרה לתרגילים</button>
+            </div>
+
+            <button class="zz-done-btn" type="button" id="zzDoneBtn" disabled>השלמתי משימה ⭐</button>
+            <p class="zz-hint" id="zzDoneHint">הכפתור ייפתח כשהזמן ייגמר</p>
+            <p class="zz-notice" id="zzTimerNotice" role="status" hidden></p>
+          </div>
+
+          <!-- Camera challenge -->
+          <div id="zzCamera" hidden>
+            <header class="zz-header camera">
+              <h2>📸 אתגר מצלמה</h2>
+              <p id="zzCamHeaderSub">קודם בוחרים רמה, ואז האפליקציה בוחרת לכם תרגיל וכמה חזרות!</p>
+            </header>
+            <div id="zzCamBody"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -1360,34 +2082,45 @@
         }
         function showHome() {
           stopLoops();
+          leaveZazim();
           currentView = 'home';
           currentGame = null;
           gameView.hidden = true;
           hubView.hidden = true;
+          zazimView.hidden = true;
           document.body.classList.add('is-home');
           setGameOption(false, 'פתח את המשחקים', false);
+          setZazimOption(false, 'פתח את זזים', false);
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
         function showHub() {
           stopLoops();
+          leaveZazim();
           currentView = 'hub';
           currentGame = null;
           gameView.hidden = true;
           hubView.hidden = false;
+          zazimView.hidden = true;
           document.body.classList.remove('is-home');
           setGameOption(true, 'סגור וחזור למסך השחור', true);
+          setZazimOption(false, 'פתח את זזים', false);
+          setTopStatus('3 משחקים מוכנים');
           updateHubBests();
           replayEnter(hubView);
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
         function openGame(game) {
           stopLoops();
+          leaveZazim();
           currentView = 'game';
           currentGame = game;
           hubView.hidden = true;
           gameView.hidden = false;
+          zazimView.hidden = true;
           document.body.classList.remove('is-home');
           setGameOption(true, 'חזור לרשימת המשחקים', true);
+          setZazimOption(false, 'פתח את זזים', false);
+          setTopStatus('3 משחקים מוכנים');
           replayEnter(gameView);
           $('gameTitle').textContent = gameInfo[game].title;
           $('gameSubtitle').textContent = gameInfo[game].subtitle;
@@ -2421,6 +3154,1078 @@
             if (currentGame === 'snake' && snake.state === 'playing') toggleSnakePause();
           }
         });
+
+
+        /* ================= Zazim! workouts ================= */
+        var zazimView = $('zazimView');
+        var zazimOption = $('zazimOption');
+
+        var ZZ_EXERCISES = [
+          { id: 'plank', emoji: '🧱', name: 'פלאנק', instruction: 'נשענים על האמות, גוף ישר, נושמים רגיל', times: [15, 20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#dbeafe,#bfdbfe)' },
+          { id: 'run', emoji: '🏃', name: 'ריצה במקום', instruction: 'רצים בקצב נוח, נוחתים בעדינות', times: [30, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#ffe4e6,#fecdd3)' },
+          { id: 'jumping-jacks', emoji: '⭐', name: 'קפיצות פיסוק', instruction: 'פותחים ידיים ורגליים וסוגרים', times: [20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#fef9c3,#fde68a)' },
+          { id: 'squat', emoji: '🦵', name: 'סקוואט', instruction: 'יורדים כאילו יושבים על כיסא, גב ישר', times: [20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#dcfce7,#bbf7d0)' },
+          { id: 'pushups', emoji: '💪', name: 'שכיבות סמיכה על הברכיים', instruction: 'ברכיים על הרצפה, יורדים לאט', times: [15, 20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#ede9fe,#ddd6fe)' },
+          { id: 'bridge', emoji: '🌉', name: 'גשר', instruction: 'שוכבים על הגב ומרימים את האגן', times: [20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#cffafe,#a5f3fc)' },
+          { id: 'wall-sit', emoji: '🪑', name: 'ישיבה על הקיר', instruction: 'גב צמוד לקיר, ברכיים מכופפות', times: [15, 20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#ffedd5,#fed7aa)' },
+          { id: 'balance', emoji: '🦩', name: 'שיווי משקל', instruction: 'עומדים על רגל אחת, מחליפים באמצע', times: [20, 30, 60, 90, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#fae8ff,#f5d0fe)' },
+          { id: 'bear-walk', emoji: '🐻', name: 'הליכת דוב', instruction: 'הולכים על ידיים ורגליים', times: [20, 30, 45, 60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#fef3c7,#fde68a)' },
+          { id: 'stretch', emoji: '🧘', name: 'מתיחות', instruction: 'מתמתחים בנחת, בלי לקפוץ', times: [60, 120, 180, 240, 300], tile: 'linear-gradient(135deg,#e0e7ff,#c7d2fe)' }
+        ];
+
+        var ZZ_DIFFICULTY_LABEL = { easy: 'קל', medium: 'בינוני', hard: 'קשה' };
+        var ZZ_DIFFICULTIES = [
+          { id: 'easy', emoji: '😊', label: 'קל', description: 'בין 10 ל־15 חזרות, רנדומלי בכל פעם', gradient: 'linear-gradient(135deg,#d9f99d,#4ade80)' },
+          { id: 'medium', emoji: '💪', label: 'בינוני', description: 'בין 20 ל־30 חזרות, רנדומלי בכל פעם', gradient: 'linear-gradient(135deg,#fde68a,#fb923c)' },
+          { id: 'hard', emoji: '🔥', label: 'קשה', description: 'בין 30 ל־50 חזרות, רנדומלי בכל פעם', gradient: 'linear-gradient(135deg,#fbcfe8,#ef4444)' }
+        ];
+        var ZZ_CHALLENGES = [
+          { id: 'squat', kind: 'squat', emoji: '🦵', name: 'סקוואט', instruction: 'יורדים כאילו יושבים על כיסא וקמים בחזרה', cameraHint: 'עמדו מול המצלמה כך שכל הגוף נראה, מהראש עד הרגליים', reps: { easy: [10, 15], medium: [20, 30], hard: [30, 50] } },
+          { id: 'jumping-jacks', kind: 'jumping-jacks', emoji: '⭐', name: 'קפיצות פיסוק', instruction: 'קופצים ופותחים ידיים ורגליים, ואז סוגרים', cameraHint: 'עמדו מול המצלמה כך שכל הגוף נראה, עם מקום לידיים למעלה', reps: { easy: [10, 15], medium: [20, 30], hard: [30, 50] } },
+          { id: 'bridge', kind: 'bridge', emoji: '🌉', name: 'גשר', instruction: 'שוכבים על הגב, מרימים את האגן למעלה ומורידים', cameraHint: 'שכבו על הגב מול המצלמה כך שכל הגוף נראה', reps: { easy: [5, 8], medium: [10, 15], hard: [15, 25] } },
+          { id: 'pushups', kind: 'pushups', emoji: '💪', name: 'שכיבות סמיכה על הברכיים', instruction: 'ברכיים על הרצפה, יורדים לאט ודוחפים בחזרה למעלה', cameraHint: 'הניחו את המכשיר מולכם כך שכל הגוף נראה מהצד או מלפנים', reps: { easy: null, medium: [7, 10], hard: [10, 17] } },
+          { id: 'run', kind: 'run', emoji: '🏃', name: 'ריצה במקום', instruction: 'רצים במקום ומרימים ברכיים, פעם ימין ופעם שמאל', cameraHint: 'עמדו מול המצלמה כך שכל הגוף נראה, מהראש עד הרגליים', reps: { easy: null, medium: [20, 30], hard: [30, 50] } }
+        ];
+
+        var zz = {
+          screen: 'home',
+          selectedId: ZZ_EXERCISES[0].id,
+          selectedDuration: ZZ_EXERCISES[0].times[0],
+          run: null,
+          tickId: null,
+          lastSpoken: null,
+          finishedSpoken: false,
+          history: [],
+          nextId: 1,
+          notice: '',
+          confirmDelete: false,
+          confirmTimer: null
+        };
+        var zzCam = {
+          phase: 'choose',
+          challenge: null,
+          count: 0,
+          message: '',
+          seen: false,
+          aspect: 0.75,
+          lastDifficulty: null,
+          stream: null,
+          rafId: null,
+          generation: 0,
+          sending: false,
+          detector: null
+        };
+
+        /* ----- Hebrew speech ----- */
+        var ZZ_ONES = ['', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה', 'תשע'];
+        var ZZ_TEENS = ['עשר', 'אחת עשרה', 'שתים עשרה', 'שלוש עשרה', 'ארבע עשרה', 'חמש עשרה', 'שש עשרה', 'שבע עשרה', 'שמונה עשרה', 'תשע עשרה'];
+        var ZZ_TENS = ['', '', 'עשרים', 'שלושים', 'ארבעים', 'חמישים', 'שישים', 'שבעים', 'שמונים', 'תשעים'];
+        function hebrewNumber(n) {
+          if (n <= 0) return 'אפס';
+          if (n < 10) return ZZ_ONES[n];
+          if (n < 20) return ZZ_TEENS[n - 10];
+          var tens = Math.floor(n / 10);
+          var ones = n % 10;
+          if (ones === 0) return ZZ_TENS[tens];
+          return ZZ_TENS[tens] + ' ו' + ZZ_ONES[ones];
+        }
+        function speak(text) {
+          try {
+            if (!('speechSynthesis' in window)) return false;
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'he-IL';
+            utterance.rate = 1.05;
+            var voice = window.speechSynthesis.getVoices().filter(function (v) {
+              return v.lang.toLowerCase().indexOf('he') === 0;
+            })[0];
+            if (voice) utterance.voice = voice;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+            return true;
+          } catch (e) { return false; }
+        }
+        function stopSpeaking() {
+          try {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          } catch (e) { /* ignore */ }
+        }
+        function zzHebrewDuration(totalSeconds) {
+          if (totalSeconds < 60) return hebrewNumber(totalSeconds);
+          var minutes = Math.floor(totalSeconds / 60);
+          var seconds = totalSeconds % 60;
+          var minuteWord = minutes === 1 ? 'דקה' : minutes === 2 ? 'שתי דקות' : hebrewNumber(minutes) + ' דקות';
+          if (seconds === 0) return minuteWord;
+          if (seconds === 30) return minutes === 1 ? 'דקה וחצי' : minuteWord + ' וחצי';
+          return minuteWord + ' ו' + hebrewNumber(seconds);
+        }
+        function zzDurationLabel(seconds) {
+          if (seconds < 60) return seconds + ' שניות';
+          if (seconds === 60) return 'דקה';
+          if (seconds === 90) return 'דקה וחצי';
+          if (seconds % 60 === 0) return (seconds / 60) + ' דקות';
+          return Math.floor(seconds / 60) + ':' + (seconds % 60 < 10 ? '0' : '') + (seconds % 60) + ' דקות';
+        }
+        function zzClockLabel(seconds) {
+          var m = Math.floor(seconds / 60);
+          var s = seconds % 60;
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        /* ----- Screen wake lock (timer + camera challenge) ----- */
+        var zzWake = { sentinel: null, requesting: false };
+        function zzWakeWanted() {
+          if (currentView !== 'zazim') return false;
+          if (zz.run && zz.run.status === 'running') return true;
+          if (zz.screen === 'camera' && (zzCam.phase === 'starting' || zzCam.phase === 'live' || zzCam.phase === 'manual')) return true;
+          return false;
+        }
+        function zzUpdateWake() {
+          if (!zzWakeWanted()) {
+            var held = zzWake.sentinel;
+            zzWake.sentinel = null;
+            if (held && !held.released) held.release().catch(function () {});
+            return;
+          }
+          if (!navigator.wakeLock || zzWake.requesting) return;
+          if (zzWake.sentinel && !zzWake.sentinel.released) return;
+          if (document.visibilityState !== 'visible') return;
+          zzWake.requesting = true;
+          navigator.wakeLock.request('screen').then(function (sentinel) {
+            zzWake.requesting = false;
+            if (!zzWakeWanted()) {
+              sentinel.release().catch(function () {});
+              return;
+            }
+            zzWake.sentinel = sentinel;
+            sentinel.addEventListener('release', function () {
+              if (zzWake.sentinel === sentinel) zzWake.sentinel = null;
+            });
+          }).catch(function () {
+            zzWake.requesting = false;
+            zzWake.sentinel = null;
+          });
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') zzUpdateWake();
+        });
+        document.addEventListener('pointerdown', function () { zzUpdateWake(); });
+
+        /* ----- Navigation ----- */
+        function setTopStatus(text) {
+          var el = $('topStatusText');
+          if (el) el.textContent = text;
+        }
+        function setZazimOption(expanded, label, current) {
+          zazimOption.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          zazimOption.setAttribute('aria-label', label);
+          if (current) zazimOption.setAttribute('aria-current', 'page');
+          else zazimOption.removeAttribute('aria-current');
+        }
+        function showZazim() {
+          stopLoops();
+          currentView = 'zazim';
+          currentGame = null;
+          hubView.hidden = true;
+          gameView.hidden = true;
+          zazimView.hidden = false;
+          document.body.classList.remove('is-home');
+          setGameOption(false, 'פתח את המשחקים', false);
+          setZazimOption(true, 'סגור וחזור למסך השחור', true);
+          setTopStatus('זזים! ⚡ אימונים וכוכבים');
+          zzRender();
+          replayEnter(zazimView);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          zzUpdateWake();
+        }
+        function leaveZazim() {
+          zzStopCamera();
+          stopSpeaking();
+          if (zz.screen === 'camera') {
+            zzCam.phase = 'choose';
+            zzCam.challenge = null;
+            zzCam.count = 0;
+            zzCam.message = '';
+            zz.screen = zz.run ? 'timer' : 'home';
+          }
+          if (zz.run && zz.run.status === 'running') zzPauseTimer();
+          zzUpdateWake();
+        }
+        zazimOption.addEventListener('click', function () {
+          if (currentView === 'zazim') showHome();
+          else showZazim();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (currentView !== 'zazim' || event.key !== 'Escape') return;
+          if (zz.screen === 'camera') zzExitCamera();
+          else if (zz.screen === 'timer') zzBackToExercises();
+        });
+
+        /* ----- Stats / history (this visit) ----- */
+        function zzDateKey(date) {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).format(date);
+        }
+        function zzShiftKey(key, days) {
+          var parts = key.split('-').map(Number);
+          var dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+          dt.setUTCDate(dt.getUTCDate() + days);
+          return dt.toISOString().slice(0, 10);
+        }
+        function zzStats() {
+          var today = zzDateKey(new Date());
+          var days = {};
+          var todayCount = 0;
+          zz.history.forEach(function (item) {
+            var key = zzDateKey(new Date(item.completedAt));
+            days[key] = true;
+            if (key === today) todayCount += 1;
+          });
+          var streak = 0;
+          var cursor = days[today] ? today : zzShiftKey(today, -1);
+          while (days[cursor]) {
+            streak += 1;
+            cursor = zzShiftKey(cursor, -1);
+          }
+          return { stars: zz.history.length, today: todayCount, streak: streak };
+        }
+        function zzAddHistory(entry) {
+          entry.id = zz.nextId;
+          zz.nextId += 1;
+          entry.completedAt = Date.now();
+          zz.history.unshift(entry);
+        }
+        function zzCelebrate() {
+          var old = document.querySelector('.zz-confetti');
+          if (old) old.remove();
+          var emojis = ['🎉', '⭐', '🎈', '✨', '🏆'];
+          var wrap = document.createElement('div');
+          wrap.className = 'zz-confetti';
+          wrap.setAttribute('aria-hidden', 'true');
+          var html = '';
+          for (var i = 0; i < 36; i++) {
+            html += '<span style="left:' + ((i * 37) % 92) + '%;font-size:' + (22 + ((i * 13) % 22)) + 'px;animation-delay:' + ((i % 9) * 0.16) + 's">' + emojis[i % emojis.length] + '</span>';
+          }
+          wrap.innerHTML = html;
+          document.body.appendChild(wrap);
+          setTimeout(function () { wrap.remove(); }, 3400);
+        }
+
+        /* ----- Render home ----- */
+        function zzSelected() {
+          for (var i = 0; i < ZZ_EXERCISES.length; i++) {
+            if (ZZ_EXERCISES[i].id === zz.selectedId) return ZZ_EXERCISES[i];
+          }
+          return ZZ_EXERCISES[0];
+        }
+        function zzRenderHome() {
+          var stats = zzStats();
+          $('zzStars').textContent = stats.stars;
+          $('zzToday').textContent = stats.today;
+          $('zzStreak').textContent = stats.streak;
+
+          var notice = $('zzNotice');
+          notice.hidden = !zz.notice;
+          notice.textContent = zz.notice;
+
+          $('zzExercises').innerHTML = ZZ_EXERCISES.map(function (exercise) {
+            var selected = exercise.id === zz.selectedId;
+            return '<button type="button" class="zz-exercise' + (selected ? ' selected' : '') + '" data-zz-exercise="' + exercise.id + '" aria-pressed="' + selected + '" aria-label="' + exercise.name + ': ' + exercise.instruction + '" style="background:' + exercise.tile + '">' +
+              '<span class="zz-ex-emoji' + (selected ? ' zz-bounce' : '') + '" aria-hidden="true">' + exercise.emoji + '</span>' +
+              '<span class="zz-ex-name">' + exercise.name + '</span>' +
+              '<span class="zz-ex-how">' + exercise.instruction + '</span></button>';
+          }).join('');
+
+          var selected = zzSelected();
+          $('zzTimeTitle').textContent = 'כמה זמן ' + selected.emoji + ' ' + selected.name + '?';
+          $('zzTimes').innerHTML = selected.times.map(function (seconds) {
+            var isSel = seconds === zz.selectedDuration;
+            return '<button type="button" class="zz-time' + (isSel ? ' selected' : '') + '" data-zz-time="' + seconds + '" aria-pressed="' + isSel + '">' + zzDurationLabel(seconds) + '</button>';
+          }).join('');
+          $('zzStartBtn').textContent = 'מתחילים! 🚀 ' + zzDurationLabel(zz.selectedDuration);
+
+          if (zz.history.length === 0) {
+            $('zzHistoryWrap').innerHTML = '<p class="zz-empty">עוד לא השלמתם משימה. הראשונה מחכה לכם למעלה! 💪</p>';
+          } else {
+            var fmt = new Intl.DateTimeFormat('he-IL', {
+              timeZone: 'Asia/Jerusalem', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+            });
+            $('zzHistoryWrap').innerHTML = '<ul class="zz-history">' + zz.history.slice(0, 15).map(function (item) {
+              var badge = item.reps
+                ? item.reps + ' חזרות' + (item.difficulty ? ' · ' + ZZ_DIFFICULTY_LABEL[item.difficulty] : '')
+                : zzDurationLabel(item.durationSeconds);
+              return '<li><span class="zz-hist-emoji" aria-hidden="true">' + item.emoji + '</span>' +
+                '<span class="zz-hist-main"><span class="zz-hist-name">' + (item.reps ? '📸 ' : '') + item.exerciseName + '</span>' +
+                '<span class="zz-hist-when">' + fmt.format(new Date(item.completedAt)) + '</span></span>' +
+                '<span class="zz-hist-badge">' + badge + ' ⭐</span></li>';
+            }).join('') + '</ul>';
+          }
+
+          var del = $('zzDeleteBtn');
+          del.textContent = zz.confirmDelete ? 'בטוחים? לחצו שוב למחיקת הכול 🗑️' : 'מחיקת כל הנתונים';
+          del.classList.toggle('confirm', zz.confirmDelete);
+        }
+        function zzRender() {
+          $('zzHome').hidden = zz.screen !== 'home';
+          $('zzTimer').hidden = zz.screen !== 'timer';
+          $('zzCamera').hidden = zz.screen !== 'camera';
+          if (zz.screen === 'home') zzRenderHome();
+          else if (zz.screen === 'timer') zzRenderTimer();
+          else zzRenderCamera();
+        }
+
+        /* ----- Timer ----- */
+        var ZZ_RING_C = 2 * Math.PI * 121;
+        function zzRenderTimer() {
+          var run = zz.run;
+          if (!run) return;
+          $('zzRunEmoji').textContent = run.exercise.emoji;
+          $('zzRunName').textContent = run.exercise.name;
+          $('zzRunHow').textContent = run.exercise.instruction;
+          var clock = $('zzClock');
+          clock.textContent = zzClockLabel(run.remaining);
+          clock.setAttribute('aria-label', 'נותרו ' + run.remaining + ' שניות');
+          $('zzClockSub').textContent = run.status === 'finished'
+            ? 'הזמן נגמר! 🎉'
+            : run.status === 'paused' ? 'בהפסקה 😌' : 'מתוך ' + zzDurationLabel(run.duration);
+          var ring = $('zzRing');
+          ring.setAttribute('stroke-dasharray', ZZ_RING_C);
+          var progress = Math.max(0, Math.min(1, run.remaining / run.duration));
+          ring.setAttribute('stroke-dashoffset', ZZ_RING_C * (1 - progress));
+          $('zzPauseBtn').hidden = run.status !== 'running';
+          var resumeBtn = $('zzResumeBtn');
+          resumeBtn.hidden = run.status === 'running';
+          resumeBtn.disabled = run.status === 'finished';
+          $('zzDoneBtn').disabled = run.status !== 'finished';
+          $('zzDoneHint').hidden = run.status === 'finished';
+        }
+        function zzClearTick() {
+          if (zz.tickId !== null) {
+            clearInterval(zz.tickId);
+            zz.tickId = null;
+          }
+        }
+        function zzFinishTimer() {
+          var run = zz.run;
+          if (!run) return;
+          zzClearTick();
+          run.remaining = 0;
+          run.status = 'finished';
+          run.endsAt = null;
+          zzRenderTimer();
+          zzUpdateWake();
+          if (!zz.finishedSpoken) {
+            zz.finishedSpoken = true;
+            speak('הזמן נגמר! כל הכבוד');
+          }
+          zzCelebrate();
+        }
+        function zzStartTick() {
+          zzClearTick();
+          var tick = function () {
+            var run = zz.run;
+            if (!run || run.status !== 'running' || !run.endsAt) return;
+            var remaining = Math.ceil((run.endsAt - Date.now()) / 1000);
+            if (remaining <= 0) {
+              zzFinishTimer();
+              return;
+            }
+            if (remaining !== run.remaining) {
+              run.remaining = remaining;
+              zzRenderTimer();
+              if (zz.lastSpoken !== remaining && (remaining <= 60 || remaining % 60 === 0)) {
+                zz.lastSpoken = remaining;
+                speak(zzHebrewDuration(remaining));
+              }
+            }
+          };
+          zz.tickId = setInterval(tick, 200);
+          tick();
+        }
+        function zzStartTimer() {
+          var exercise = zzSelected();
+          var duration = zz.selectedDuration;
+          zz.finishedSpoken = false;
+          zz.lastSpoken = duration;
+          zz.notice = '';
+          zz.run = {
+            exercise: exercise,
+            duration: duration,
+            remaining: duration,
+            status: 'running',
+            endsAt: Date.now() + duration * 1000
+          };
+          zz.screen = 'timer';
+          $('zzTimer').classList.remove('zz-pop');
+          void $('zzTimer').offsetWidth;
+          $('zzTimer').classList.add('zz-pop');
+          zzRender();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          zzStartTick();
+          zzUpdateWake();
+          speak('מתחילים! ' + exercise.name + ', ' + zzHebrewDuration(duration) + (duration < 60 ? ' שניות' : ''));
+        }
+        function zzPauseTimer() {
+          var run = zz.run;
+          if (!run || run.status !== 'running' || !run.endsAt) return;
+          run.remaining = Math.max(0, Math.ceil((run.endsAt - Date.now()) / 1000));
+          run.status = 'paused';
+          run.endsAt = null;
+          zzClearTick();
+          stopSpeaking();
+          if (zz.screen === 'timer') zzRenderTimer();
+          zzUpdateWake();
+        }
+        function zzResumeTimer() {
+          var run = zz.run;
+          if (!run || run.status !== 'paused') return;
+          run.endsAt = Date.now() + run.remaining * 1000;
+          run.status = 'running';
+          zz.lastSpoken = run.remaining;
+          zzRenderTimer();
+          zzStartTick();
+          zzUpdateWake();
+        }
+        function zzBackToExercises() {
+          stopSpeaking();
+          zzClearTick();
+          zz.run = null;
+          zz.screen = 'home';
+          zzRender();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        function zzCompleteTimer() {
+          var run = zz.run;
+          if (!run || run.status !== 'finished') return;
+          zzAddHistory({
+            exerciseId: run.exercise.id,
+            exerciseName: run.exercise.name,
+            emoji: run.exercise.emoji,
+            durationSeconds: run.duration,
+            reps: null,
+            difficulty: null
+          });
+          zz.run = null;
+          zz.screen = 'home';
+          zz.notice = 'כל הכבוד! קיבלתם כוכב ⭐';
+          zzRender();
+          zzCelebrate();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ----- Home controls ----- */
+        $('zzExercises').addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-zz-exercise]');
+          if (!btn) return;
+          var id = btn.getAttribute('data-zz-exercise');
+          for (var i = 0; i < ZZ_EXERCISES.length; i++) {
+            if (ZZ_EXERCISES[i].id === id) {
+              zz.selectedId = id;
+              zz.selectedDuration = ZZ_EXERCISES[i].times[0];
+            }
+          }
+          zzRenderHome();
+        });
+        $('zzTimes').addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-zz-time]');
+          if (!btn) return;
+          zz.selectedDuration = Number(btn.getAttribute('data-zz-time'));
+          zzRenderHome();
+        });
+        $('zzStartBtn').addEventListener('click', zzStartTimer);
+        $('zzVoiceBtn').addEventListener('click', function () {
+          var ok = speak('שלום! הקול עובד. מוכנים לזוז?');
+          if (!ok) {
+            zz.notice = 'הקול לא זמין במכשיר הזה, אבל הטיימר עובד כרגיל.';
+            zzRenderHome();
+          }
+        });
+        $('zzPauseBtn').addEventListener('click', zzPauseTimer);
+        $('zzResumeBtn').addEventListener('click', zzResumeTimer);
+        $('zzBackBtn').addEventListener('click', zzBackToExercises);
+        $('zzDoneBtn').addEventListener('click', zzCompleteTimer);
+        $('zzDeleteBtn').addEventListener('click', function () {
+          if (!zz.confirmDelete) {
+            zz.confirmDelete = true;
+            zzRenderHome();
+            clearTimeout(zz.confirmTimer);
+            zz.confirmTimer = setTimeout(function () {
+              zz.confirmDelete = false;
+              if (zz.screen === 'home' && currentView === 'zazim') zzRenderHome();
+            }, 5000);
+            return;
+          }
+          clearTimeout(zz.confirmTimer);
+          zz.confirmDelete = false;
+          zz.history = [];
+          zz.run = null;
+          zzClearTick();
+          zz.notice = 'כל הנתונים נמחקו. מתחילים מחדש!';
+          zzRenderHome();
+        });
+        $('zzOpenCamera').addEventListener('click', function () {
+          zz.notice = '';
+          zz.screen = 'camera';
+          zzCam.phase = 'choose';
+          zzCam.challenge = null;
+          zzCam.count = 0;
+          zzCam.message = '';
+          zzRender();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+
+        /* ----- Camera challenge ----- */
+        function zzPickChallenge(difficulty, excludeId) {
+          var offered = ZZ_CHALLENGES.filter(function (c) { return c.reps[difficulty] !== null; });
+          var pool = offered.filter(function (c) { return c.id !== excludeId; });
+          if (pool.length === 0) pool = offered;
+          var exercise = pool[Math.floor(Math.random() * pool.length)];
+          var range = exercise.reps[difficulty];
+          var target = range[0] + Math.floor(Math.random() * (range[1] - range[0] + 1));
+          return { exercise: exercise, target: target, difficulty: difficulty };
+        }
+        function zzLevelPill(challenge) {
+          var meta = null;
+          ZZ_DIFFICULTIES.forEach(function (d) { if (d.id === challenge.difficulty) meta = d; });
+          return '<span class="zz-level-pill">רמה: ' + meta.emoji + ' ' + ZZ_DIFFICULTY_LABEL[challenge.difficulty] + '</span>';
+        }
+        function zzCounterHtml() {
+          var target = zzCam.challenge.target;
+          var stars = '';
+          if (target <= 30) {
+            stars = '<div class="zz-star-row" id="zzCamStars" aria-hidden="true"></div>';
+          }
+          return '<div class="zz-counter">' +
+            '<span class="zz-counter-num" id="zzCamCount">' + zzCam.count + '</span>' +
+            '<span class="zz-counter-of">מתוך ' + target + '</span>' +
+            '<div class="zz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + target + '" aria-valuenow="' + zzCam.count + '" aria-label="התקדמות באתגר" id="zzCamProgress">' +
+            '<div class="zz-progress-fill" id="zzCamProgressFill" style="width:' + Math.min(100, (zzCam.count / target) * 100) + '%"></div></div>' +
+            stars + '</div>';
+        }
+        function zzUpdateCounter() {
+          var target = zzCam.challenge.target;
+          var num = $('zzCamCount');
+          if (num) {
+            num.textContent = zzCam.count;
+            num.setAttribute('aria-label', zzCam.count + ' מתוך ' + target);
+            num.classList.remove('zz-pop');
+            void num.offsetWidth;
+            num.classList.add('zz-pop');
+          }
+          var fill = $('zzCamProgressFill');
+          if (fill) fill.style.width = Math.min(100, (zzCam.count / target) * 100) + '%';
+          var bar = $('zzCamProgress');
+          if (bar) bar.setAttribute('aria-valuenow', zzCam.count);
+          var stars = $('zzCamStars');
+          if (stars) {
+            var html = '';
+            for (var i = 0; i < target; i++) {
+              html += '<span class="' + (i < zzCam.count ? '' : 'dim') + '">⭐</span>';
+            }
+            stars.innerHTML = html;
+          }
+        }
+        function zzRenderCamera() {
+          var body = $('zzCamBody');
+          var phase = zzCam.phase;
+          var challenge = zzCam.challenge;
+          $('zzCamHeaderSub').textContent = phase === 'choose'
+            ? 'קודם בוחרים רמה, ואז האפליקציה בוחרת לכם תרגיל וכמה חזרות!'
+            : 'האפליקציה בחרה לכם תרגיל — והמצלמה סופרת כל חזרה!';
+
+          if (phase === 'choose' || !challenge) {
+            body.innerHTML =
+              '<h2 class="zz-center-title">איזו רמה? 🎚️</h2>' +
+              '<div class="zz-levels" role="group" aria-label="בחירת רמת קושי">' +
+              ZZ_DIFFICULTIES.map(function (level) {
+                var isLast = level.id === zzCam.lastDifficulty;
+                return '<button type="button" class="zz-level" data-zz-action="level" data-zz-level="' + level.id + '" ' +
+                  'aria-label="רמה ' + level.label + ': ' + level.description + (isLast ? ' (הרמה האחרונה שלכם)' : '') + '" ' +
+                  'style="background:' + level.gradient + (isLast ? ';box-shadow:0 0 0 4px #7c3aed, var(--shadow)' : '') + '">' +
+                  '<span class="zz-level-title">' + level.emoji + ' ' + level.label + '</span>' +
+                  '<span class="zz-level-desc">' + level.description + '</span>' +
+                  (isLast ? '<span class="zz-level-pill" style="background:#7c3aed;color:#fff;border-color:#7c3aed">⭐ הרמה האחרונה שלכם</span>' : '') +
+                  '</button>';
+              }).join('') +
+              '</div>' +
+              '<p class="zz-hint" style="margin-top:16px">💡 בתרגילים כבדים כמו שכיבות סמיכה וגשר הכמות קטנה יותר, כדי שיהיה אפשרי באמת. המספר שיופיע הוא בדיוק מה שצריך לעשות.</p>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="exit" style="margin-top:20px">חזרה למסך הראשי</button>';
+            return;
+          }
+
+          var exercise = challenge.exercise;
+          var target = challenge.target;
+
+          if (phase === 'intro') {
+            body.innerHTML =
+              '<div class="zz-card">' +
+              '<span class="zz-card-emoji zz-bounce" aria-hidden="true">' + exercise.emoji + '</span>' +
+              '<div class="zz-card-title">' + exercise.name + ' — עשו ' + target + '!</div>' +
+              zzLevelPill(challenge) +
+              '<p class="zz-card-sub">' + exercise.instruction + '</p>' +
+              '<p class="zz-card-hint">' + exercise.cameraHint + '</p>' +
+              '</div>' +
+              '<p class="zz-privacy">🔒 המצלמה רק בודקת את התנועה על המכשיר. לא נשמרת תמונה ולא נשלח וידאו לשום מקום.</p>' +
+              '<button type="button" class="zz-start" data-zz-action="open-camera">📸 פותחים מצלמה</button>' +
+              '<div class="zz-row-2" style="margin-top:12px">' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="manual">✋ בלי מצלמה</button>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="other">🎲 תרגיל אחר</button>' +
+              '</div>' +
+              '<div class="zz-row-2" style="margin-top:6px">' +
+              '<button type="button" class="zz-ghost-btn" data-zz-action="choose">🎚️ שינוי רמה</button>' +
+              '<button type="button" class="zz-ghost-btn" data-zz-action="exit">חזרה למסך הראשי</button>' +
+              '</div>';
+            return;
+          }
+
+          if (phase === 'starting' || phase === 'live') {
+            body.innerHTML =
+              '<div class="zz-live-title">' + exercise.emoji + ' ' + exercise.name + ' — עשו ' + target + '!</div>' +
+              '<div style="text-align:center">' + zzLevelPill(challenge) + '</div>' +
+              '<p class="zz-live-hint">' + exercise.cameraHint + '</p>' +
+              zzCounterHtml() +
+              '<div class="zz-video-box" id="zzVideoBox" style="aspect-ratio:' + zzCam.aspect + ';width:min(100%, calc(52dvh * ' + zzCam.aspect + '))">' +
+              '<video id="zzVideo" playsinline muted autoplay aria-label="תצוגת המצלמה שלכם"></video>' +
+              '<canvas id="zzSkeleton" aria-hidden="true"></canvas>' +
+              '<div class="zz-video-overlay" id="zzVideoOverlay">' +
+              '<span class="zz-vo-emoji zz-bounce" aria-hidden="true">📸</span>' +
+              '<span class="zz-vo-title">פותחים מצלמה ומכינים את הספירה…</span>' +
+              '<span class="zz-vo-sub">אם המכשיר שואל — לחצו "אישור" כדי שהמצלמה תיפתח</span>' +
+              '</div>' +
+              '<div class="zz-video-status" id="zzVideoStatus" hidden>עמדו כך שכל הגוף נראה במצלמה 👀</div>' +
+              '</div>' +
+              '<div class="zz-row-2">' +
+              '<button type="button" class="zz-pause-btn" data-zz-action="exit">⏹ עצירה ויציאה</button>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="manual">✋ ספירה ידנית</button>' +
+              '</div>';
+            zzUpdateCounter();
+            return;
+          }
+
+          if (phase === 'manual') {
+            body.innerHTML =
+              '<div class="zz-card">' +
+              '<span class="zz-card-emoji" aria-hidden="true">' + exercise.emoji + '</span>' +
+              '<div class="zz-card-title" style="font-size:1.55rem">' + exercise.name + ' — עשו ' + target + '!</div>' +
+              zzLevelPill(challenge) +
+              '<p class="zz-card-sub">' + exercise.instruction + '</p>' +
+              zzCounterHtml() +
+              '</div>' +
+              (zzCam.message ? '<p class="zz-manual-msg" role="status">' + zzCam.message + '</p>' : '') +
+              '<button type="button" class="zz-big-count-btn" data-zz-action="count">עשיתי אחד! ➕</button>' +
+              '<div class="zz-row-2" style="margin-top:12px">' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="minus"' + (zzCam.count === 0 ? ' disabled' : '') + '>↩️ טעות, אחד פחות</button>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="open-camera">📸 נסו מצלמה</button>' +
+              '</div>' +
+              '<button type="button" class="zz-stop-btn" data-zz-action="exit">⏹ עצירה ויציאה</button>';
+            zzUpdateCounter();
+            return;
+          }
+
+          if (phase === 'finished') {
+            body.innerHTML =
+              '<div class="zz-card">' +
+              '<span class="zz-card-emoji zz-bounce" aria-hidden="true">🎉</span>' +
+              '<div class="zz-card-title" style="font-size:2.4rem">סיימתם!</div>' +
+              '<p class="zz-card-sub" style="font-size:1.1rem;font-weight:700">' + exercise.emoji + ' ' + exercise.name + ' — ' + target + ' חזרות · ' + ZZ_DIFFICULTY_LABEL[challenge.difficulty] + ' ⭐</p>' +
+              '<p role="status" style="margin:14px 0 0;font-weight:900">קיבלתם כוכב! ⭐ המשימה נכנסה להיסטוריה</p>' +
+              '</div>' +
+              '<button type="button" class="zz-start" data-zz-action="choose" style="background:linear-gradient(135deg,#fbcfe8,#ec4899);color:#500724">🎲 אתגר נוסף</button>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="exit">חזרה למסך הראשי</button>';
+          }
+        }
+
+        function zzCamResetRun() {
+          zzStopCamera();
+          stopSpeaking();
+          zzCam.count = 0;
+          zzCam.message = '';
+          zzCam.seen = false;
+          zzCam.detector = zzFreshDetector();
+        }
+        function zzExitCamera() {
+          zzCamResetRun();
+          zzCam.phase = 'choose';
+          zzCam.challenge = null;
+          zz.screen = zz.run ? 'timer' : 'home';
+          zzRender();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        function zzFinishChallenge() {
+          var challenge = zzCam.challenge;
+          zzStopCamera();
+          zzCam.phase = 'finished';
+          zzAddHistory({
+            exerciseId: challenge.exercise.id,
+            exerciseName: challenge.exercise.name,
+            emoji: challenge.exercise.emoji,
+            durationSeconds: 0,
+            reps: challenge.target,
+            difficulty: challenge.difficulty
+          });
+          speak('סיימתם! כל הכבוד! קיבלתם כוכב');
+          zzCelebrate();
+          zzRenderCamera();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        function zzIncrement() {
+          if (!zzCam.challenge) return;
+          zzCam.count += 1;
+          if (zzCam.count >= zzCam.challenge.target) {
+            zzFinishChallenge();
+          } else {
+            speak(hebrewNumber(zzCam.count));
+            zzUpdateCounter();
+            var minus = document.querySelector('[data-zz-action="minus"]');
+            if (minus) minus.disabled = false;
+          }
+        }
+        function zzGoManual(why) {
+          zzStopCamera();
+          zzCam.message = why;
+          zzCam.phase = 'manual';
+          zzRenderCamera();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        $('zzCamBody').addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-zz-action]');
+          if (!btn || btn.disabled) return;
+          var action = btn.getAttribute('data-zz-action');
+          if (action === 'level') {
+            var difficulty = btn.getAttribute('data-zz-level');
+            zzCamResetRun();
+            zzCam.lastDifficulty = difficulty;
+            zzCam.challenge = zzPickChallenge(difficulty);
+            zzCam.phase = 'intro';
+            zzRenderCamera();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          } else if (action === 'open-camera') {
+            zzStartCamera();
+          } else if (action === 'manual') {
+            zzGoManual(zzCam.phase === 'live' || zzCam.phase === 'starting'
+              ? 'עברתם לספירה ידנית. לחצו על הכפתור אחרי כל חזרה ✋'
+              : 'ספירה ידנית: לחצו על הכפתור הגדול אחרי כל חזרה ✋');
+          } else if (action === 'other') {
+            zzCamResetRun();
+            zzCam.challenge = zzPickChallenge(zzCam.challenge.difficulty, zzCam.challenge.exercise.id);
+            zzCam.phase = 'intro';
+            zzRenderCamera();
+          } else if (action === 'choose') {
+            zzCamResetRun();
+            zzCam.challenge = null;
+            zzCam.phase = 'choose';
+            zzRenderCamera();
+            zzUpdateWake();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          } else if (action === 'exit') {
+            zzExitCamera();
+          } else if (action === 'count') {
+            zzIncrement();
+          } else if (action === 'minus') {
+            zzCam.count = Math.max(0, zzCam.count - 1);
+            zzUpdateCounter();
+            btn.disabled = zzCam.count === 0;
+          }
+        });
+
+        /* ----- Pose detection (on-device only; no frame is saved or sent) ----- */
+        var ZZ_LM = {
+          leftShoulder: 11, rightShoulder: 12, leftElbow: 13, rightElbow: 14,
+          leftWrist: 15, rightWrist: 16, leftHip: 23, rightHip: 24,
+          leftKnee: 25, rightKnee: 26, leftAnkle: 27, rightAnkle: 28
+        };
+        var ZZ_CONNECTIONS = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+        function zzFreshDetector() {
+          return { phase: 'neutral', smoothed: null, lastCountAt: 0, lastSide: null, sideUp: { left: false, right: false } };
+        }
+        function zzAngleDeg(a, b, c) {
+          var abx = a.x - b.x, aby = a.y - b.y;
+          var cbx = c.x - b.x, cby = c.y - b.y;
+          var dot = abx * cbx + aby * cby;
+          var len = Math.hypot(abx, aby) * Math.hypot(cbx, cby);
+          if (len === 0) return 180;
+          var cos = Math.min(1, Math.max(-1, dot / len));
+          return Math.acos(cos) * 180 / Math.PI;
+        }
+        function zzVisible(lm, indices) {
+          return indices.every(function (i) {
+            var p = lm[i];
+            return p !== undefined && (p.visibility === undefined ? 1 : p.visibility) > 0.5;
+          });
+        }
+        function zzDetectRep(kind, lm, det, now) {
+          var minGap = kind === 'run' ? 280 : 550;
+          var ready = now - det.lastCountAt >= minGap;
+          function count() {
+            if (!ready) return { counted: false, seen: true };
+            det.lastCountAt = now;
+            return { counted: true, seen: true };
+          }
+          if (kind === 'squat' || kind === 'pushups' || kind === 'bridge') {
+            var triples = kind === 'squat'
+              ? [[ZZ_LM.leftHip, ZZ_LM.leftKnee, ZZ_LM.leftAnkle], [ZZ_LM.rightHip, ZZ_LM.rightKnee, ZZ_LM.rightAnkle]]
+              : kind === 'pushups'
+                ? [[ZZ_LM.leftShoulder, ZZ_LM.leftElbow, ZZ_LM.leftWrist], [ZZ_LM.rightShoulder, ZZ_LM.rightElbow, ZZ_LM.rightWrist]]
+                : [[ZZ_LM.leftShoulder, ZZ_LM.leftHip, ZZ_LM.leftKnee], [ZZ_LM.rightShoulder, ZZ_LM.rightHip, ZZ_LM.rightKnee]];
+            var angles = [];
+            triples.forEach(function (t) {
+              if (zzVisible(lm, t)) angles.push(zzAngleDeg(lm[t[0]], lm[t[1]], lm[t[2]]));
+            });
+            if (angles.length === 0) return { counted: false, seen: false };
+            var raw = angles.reduce(function (sum, v) { return sum + v; }, 0) / angles.length;
+            det.smoothed = det.smoothed === null ? raw : det.smoothed * 0.45 + raw * 0.55;
+            var angle = det.smoothed;
+            var downAt = kind === 'squat' ? 118 : kind === 'pushups' ? 108 : 140;
+            var upAt = kind === 'squat' ? 152 : kind === 'pushups' ? 148 : 158;
+            if (angle <= downAt) {
+              det.phase = 'down';
+            } else if (angle >= upAt) {
+              var wasDown = det.phase === 'down';
+              det.phase = 'up';
+              if (wasDown) return count();
+            }
+            return { counted: false, seen: true };
+          }
+          if (kind === 'jumping-jacks') {
+            var idx = [ZZ_LM.leftShoulder, ZZ_LM.rightShoulder, ZZ_LM.leftWrist, ZZ_LM.rightWrist, ZZ_LM.leftAnkle, ZZ_LM.rightAnkle];
+            if (!zzVisible(lm, idx)) return { counted: false, seen: false };
+            var shoulderY = (lm[ZZ_LM.leftShoulder].y + lm[ZZ_LM.rightShoulder].y) / 2;
+            var shoulderWidth = Math.abs(lm[ZZ_LM.leftShoulder].x - lm[ZZ_LM.rightShoulder].x);
+            var ankleSpread = Math.abs(lm[ZZ_LM.leftAnkle].x - lm[ZZ_LM.rightAnkle].x);
+            var handsUp = lm[ZZ_LM.leftWrist].y < shoulderY - 0.03 && lm[ZZ_LM.rightWrist].y < shoulderY - 0.03;
+            var handsDown = lm[ZZ_LM.leftWrist].y > shoulderY + 0.04 && lm[ZZ_LM.rightWrist].y > shoulderY + 0.04;
+            if (handsUp && ankleSpread > shoulderWidth * 1.15) {
+              var wasClosed = det.phase === 'closed';
+              det.phase = 'open';
+              if (wasClosed) return count();
+            } else if (handsDown && ankleSpread < shoulderWidth * 1.05) {
+              det.phase = 'closed';
+            }
+            return { counted: false, seen: true };
+          }
+          var sides = [
+            { side: 'left', hip: ZZ_LM.leftHip, knee: ZZ_LM.leftKnee, ankle: ZZ_LM.leftAnkle },
+            { side: 'right', hip: ZZ_LM.rightHip, knee: ZZ_LM.rightKnee, ankle: ZZ_LM.rightAnkle }
+          ];
+          var anySeen = false;
+          for (var s = 0; s < sides.length; s++) {
+            var item = sides[s];
+            if (!zzVisible(lm, [item.hip, item.knee, item.ankle])) continue;
+            anySeen = true;
+            var legLen = Math.abs(lm[item.ankle].y - lm[item.hip].y) || 0.001;
+            var lift = (lm[item.hip].y - lm[item.knee].y) / legLen;
+            if (lift > -0.16 && !det.sideUp[item.side]) {
+              det.sideUp[item.side] = true;
+              if (det.lastSide !== item.side) {
+                det.lastSide = item.side;
+                var result = count();
+                if (result.counted) return result;
+              }
+            } else if (lift < -0.32) {
+              det.sideUp[item.side] = false;
+            }
+          }
+          return { counted: false, seen: anySeen };
+        }
+        function zzDrawSkeleton(canvas, lm) {
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.lineWidth = Math.max(3, canvas.width / 140);
+          ctx.strokeStyle = '#a3e635';
+          ctx.lineCap = 'round';
+          ZZ_CONNECTIONS.forEach(function (pair) {
+            var pa = lm[pair[0]];
+            var pb = lm[pair[1]];
+            if (!pa || !pb) return;
+            if ((pa.visibility === undefined ? 1 : pa.visibility) <= 0.5) return;
+            if ((pb.visibility === undefined ? 1 : pb.visibility) <= 0.5) return;
+            ctx.beginPath();
+            ctx.moveTo(pa.x * canvas.width, pa.y * canvas.height);
+            ctx.lineTo(pb.x * canvas.width, pb.y * canvas.height);
+            ctx.stroke();
+          });
+          ctx.fillStyle = '#ffffff';
+          lm.forEach(function (p) {
+            if ((p.visibility === undefined ? 1 : p.visibility) <= 0.5) return;
+            ctx.beginPath();
+            ctx.arc(p.x * canvas.width, p.y * canvas.height, Math.max(3, canvas.width / 160), 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        var zzPose = null;
+        var zzPoseLoading = null;
+        function zzLoadPose() {
+          if (window.Pose) return Promise.resolve(window.Pose);
+          if (zzPoseLoading) return zzPoseLoading;
+          zzPoseLoading = new Promise(function (resolve, reject) {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js';
+            script.onload = function () {
+              if (window.Pose) resolve(window.Pose);
+              else reject(new Error('pose missing'));
+            };
+            script.onerror = function () {
+              zzPoseLoading = null;
+              reject(new Error('pose load failed'));
+            };
+            document.head.appendChild(script);
+          });
+          return zzPoseLoading;
+        }
+        function zzStopCamera() {
+          zzCam.generation += 1;
+          if (zzCam.rafId !== null) cancelAnimationFrame(zzCam.rafId);
+          zzCam.rafId = null;
+          zzCam.sending = false;
+          if (zzCam.stream) {
+            zzCam.stream.getTracks().forEach(function (track) { track.stop(); });
+            zzCam.stream = null;
+          }
+          var video = $('zzVideo');
+          if (video) video.srcObject = null;
+        }
+        function zzSetSeen(seen) {
+          if (zzCam.seen === seen) return;
+          zzCam.seen = seen;
+          var status = $('zzVideoStatus');
+          if (status) status.textContent = seen ? 'רואים אתכם! קדימה 💪' : 'עמדו כך שכל הגוף נראה במצלמה 👀';
+        }
+        async function zzStartCamera() {
+          if (!zzCam.challenge) return;
+          zzCam.message = '';
+          zzCam.phase = 'starting';
+          zzCam.detector = zzFreshDetector();
+          zzCam.seen = false;
+          zzRenderCamera();
+          zzUpdateWake();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          var generation = zzCam.generation + 1;
+          zzCam.generation = generation;
+          function stale() { return zzCam.generation !== generation; }
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            zzGoManual('המצלמה לא זמינה במכשיר הזה. לא נורא — סופרים ידנית! ✋');
+            return;
+          }
+          var stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
+              audio: false
+            });
+          } catch (err) {
+            if (stale()) return;
+            var name = err && err.name ? err.name : '';
+            zzGoManual(
+              name === 'NotAllowedError'
+                ? 'המצלמה לא אושרה, אז היא לא נפתחה. אפשר לאשר בהגדרות, או פשוט לספור ידנית כאן ✋'
+                : name === 'NotFoundError' || name === 'OverconstrainedError'
+                  ? 'לא נמצאה מצלמה במכשיר הזה. סופרים ידנית! ✋'
+                  : 'המצלמה לא נפתחה. סופרים ידנית! ✋'
+            );
+            return;
+          }
+          if (stale()) {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            return;
+          }
+          zzCam.stream = stream;
+          var video = $('zzVideo');
+          if (!video) {
+            zzGoManual('משהו השתבש עם המצלמה. סופרים ידנית! ✋');
+            return;
+          }
+          video.srcObject = stream;
+          try { await video.play(); } catch (e) { /* frame loop checks readyState */ }
+          if (stale()) return;
+          if (video.videoWidth > 0) {
+            zzCam.aspect = video.videoWidth / video.videoHeight;
+            var box = $('zzVideoBox');
+            if (box) {
+              box.style.aspectRatio = String(zzCam.aspect);
+              box.style.width = 'min(100%, calc(52dvh * ' + zzCam.aspect + '))';
+            }
+          }
+
+          try {
+            var PoseCtor = await zzLoadPose();
+            if (stale()) return;
+            if (!zzPose) {
+              zzPose = new PoseCtor({
+                locateFile: function (file) {
+                  return 'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/' + file;
+                }
+              });
+              zzPose.setOptions({
+                modelComplexity: 1,
+                smoothLandmarks: true,
+                enableSegmentation: false,
+                minDetectionConfidence: 0.5,
+                minTrackingConfidence: 0.5
+              });
+              zzPose.onResults(function (results) {
+                if (zzCam.phase !== 'live' || !zzCam.challenge) return;
+                var canvas = $('zzSkeleton');
+                var v = $('zzVideo');
+                if (!canvas || !v) return;
+                if (canvas.width !== v.videoWidth || canvas.height !== v.videoHeight) {
+                  canvas.width = v.videoWidth;
+                  canvas.height = v.videoHeight;
+                }
+                var landmarks = results.poseLandmarks;
+                if (!landmarks) {
+                  var ctx = canvas.getContext('2d');
+                  if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+                  zzSetSeen(false);
+                  return;
+                }
+                zzDrawSkeleton(canvas, landmarks);
+                var outcome = zzDetectRep(zzCam.challenge.exercise.kind, landmarks, zzCam.detector, performance.now());
+                zzSetSeen(outcome.seen);
+                if (outcome.counted) zzIncrement();
+              });
+            }
+            if (zzPose.initialize) await zzPose.initialize();
+          } catch (e) {
+            if (!stale()) zzGoManual('הזיהוי החכם לא נטען הפעם. סופרים ידנית — זה עדיין נחשב! ✋');
+            return;
+          }
+          if (stale()) return;
+
+          zzCam.phase = 'live';
+          var overlay = $('zzVideoOverlay');
+          if (overlay) overlay.hidden = true;
+          var status = $('zzVideoStatus');
+          if (status) status.hidden = false;
+          zzUpdateWake();
+          speak(zzCam.challenge.exercise.name + '! עשו ' + hebrewNumber(zzCam.challenge.target) + '. קדימה!');
+
+          var lastVideoTime = -1;
+          var loop = function () {
+            if (zzCam.generation !== generation) return;
+            zzCam.rafId = requestAnimationFrame(loop);
+            var v = $('zzVideo');
+            if (!v || v.readyState < 2 || v.currentTime === lastVideoTime || zzCam.sending) return;
+            lastVideoTime = v.currentTime;
+            zzCam.sending = true;
+            zzPose.send({ image: v }).then(function () {
+              zzCam.sending = false;
+            }).catch(function () {
+              zzCam.sending = false;
+            });
+          };
+          zzCam.rafId = requestAnimationFrame(loop);
+        }
+
+        zzRenderHome();
 
         updateHubBests();
 
