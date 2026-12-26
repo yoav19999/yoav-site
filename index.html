@@ -1931,7 +1931,8 @@
             </section>
 
             <button class="zz-start" type="button" id="zzStartBtn">מתחילים! 🚀</button>
-            <button class="zz-plain-btn" type="button" id="zzVoiceBtn">🔊 בדיקת קול</button>
+            <button class="zz-plain-btn" type="button" id="zzVoiceBtn">🔊 בדוק קול</button>
+            <p class="zz-hint" id="zzVoiceStatus" role="status" hidden></p>
 
             <section aria-label="המשימות שהשלמתי">
               <h2 class="zz-h2">המשימות שהשלמתי 🏅</h2>
@@ -3374,26 +3375,142 @@
           if (ones === 0) return ZZ_TENS[tens];
           return ZZ_TENS[tens] + ' ו' + ZZ_ONES[ones];
         }
+        /* ----- Speech (desktop-safe) + beeps -----
+           Desktop Chrome often has no Hebrew voice and drops an utterance
+           spoken in the same tick as cancel(), so: load voices async, fall
+           back to the default voice instead of staying silent, delay after
+           cancel, resume() before speaking, and always beep as well so
+           counting/finish are audible even with no Hebrew voice at all. */
+        var zzVoice = { list: [], hebrew: null, fallback: null, loaded: false };
+        function zzUpdateVoiceNote() {
+          var el = $('zzVoiceStatus');
+          if (!el || el.dataset.locked) return;
+          if (zzVoice.loaded && !zzVoice.hebrew) {
+            el.hidden = false;
+            el.textContent = 'אין קול עברי במחשב הזה, אז הקריינות תהיה בקול אחר — אבל צלילי הספירה והסיום יישמעו תמיד 🔊';
+          }
+        }
+        function zzRefreshVoices() {
+          try {
+            if (!('speechSynthesis' in window)) return;
+            var vs = window.speechSynthesis.getVoices() || [];
+            if (vs.length) {
+              zzVoice.list = vs;
+              zzVoice.loaded = true;
+              zzVoice.hebrew = vs.filter(function (v) {
+                return v.lang && v.lang.toLowerCase().indexOf('he') === 0;
+              })[0] || null;
+              zzVoice.fallback = vs.filter(function (v) { return v.default; })[0] ||
+                vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] ||
+                vs[0] || null;
+              zzUpdateVoiceNote();
+            }
+          } catch (e) { /* voices are best-effort */ }
+        }
+        if ('speechSynthesis' in window) {
+          zzRefreshVoices();
+          if (window.speechSynthesis.addEventListener) {
+            window.speechSynthesis.addEventListener('voiceschanged', zzRefreshVoices);
+          } else {
+            window.speechSynthesis.onvoiceschanged = zzRefreshVoices;
+          }
+          setTimeout(zzRefreshVoices, 500);
+          setTimeout(zzRefreshVoices, 1500);
+        }
+        var zzSpeakToken = 0;
         function speak(text) {
           try {
             if (!('speechSynthesis' in window)) return false;
-            var utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'he-IL';
-            utterance.rate = 1.05;
-            var voice = window.speechSynthesis.getVoices().filter(function (v) {
-              return v.lang.toLowerCase().indexOf('he') === 0;
-            })[0];
-            if (voice) utterance.voice = voice;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utterance);
+            zzRefreshVoices();
+            var synth = window.speechSynthesis;
+            var token = ++zzSpeakToken;
+            try { synth.resume(); } catch (e) { /* ignore */ }
+            var doSpeak = function () {
+              if (token !== zzSpeakToken) return;
+              try {
+                var utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'he-IL';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                var voice = zzVoice.hebrew || zzVoice.fallback;
+                if (voice) utterance.voice = voice;
+                utterance.onerror = function (ev) {
+                  if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+                  var el = $('zzVoiceStatus');
+                  if (el && zz.screen === 'home') {
+                    el.hidden = false;
+                    el.textContent = 'הקריינות לא הצליחה בדפדפן הזה, אבל צלילי הספירה והסיום יעבדו 🔊';
+                  }
+                };
+                try { synth.resume(); } catch (e) { /* ignore */ }
+                synth.speak(utterance);
+                setTimeout(function () { try { synth.resume(); } catch (e) { /* ignore */ } }, 250);
+              } catch (e) { /* beeps still cover feedback */ }
+            };
+            if (synth.speaking || synth.pending) {
+              /* Chrome drops speak() called in the same tick as cancel(). */
+              try { synth.cancel(); } catch (e) { /* ignore */ }
+              setTimeout(doSpeak, 80);
+            } else {
+              doSpeak();
+            }
             return true;
           } catch (e) { return false; }
         }
         function stopSpeaking() {
+          zzSpeakToken += 1;
           try {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              window.speechSynthesis.resume();
+            }
           } catch (e) { /* ignore */ }
         }
+
+        /* Beeps: created/resumed inside a user click so they never stay
+           suspended on desktop, and audible with or without a Hebrew voice. */
+        var zzAudioCtx = null;
+        function zzUnlockAudio() {
+          try {
+            if (!zzAudioCtx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) zzAudioCtx = new AC();
+            }
+            if (zzAudioCtx && zzAudioCtx.state === 'suspended') zzAudioCtx.resume();
+          } catch (e) { /* sound is best-effort */ }
+          try {
+            if ('speechSynthesis' in window) window.speechSynthesis.resume();
+          } catch (e) { /* ignore */ }
+        }
+        function zzBeep(freq, duration, delay, volume) {
+          zzUnlockAudio();
+          if (!zzAudioCtx) return;
+          try {
+            var t = zzAudioCtx.currentTime + (delay || 0);
+            var osc = zzAudioCtx.createOscillator();
+            var gain = zzAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(volume || 0.16, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            osc.connect(gain);
+            gain.connect(zzAudioCtx.destination);
+            osc.start(t);
+            osc.stop(t + duration + 0.03);
+          } catch (e) { /* ignore */ }
+        }
+        function zzChime() {
+          [523, 659, 784, 1046].forEach(function (f, i) { zzBeep(f, 0.22, i * 0.13, 0.16); });
+        }
+        document.addEventListener('pointerdown', function (event) {
+          if (currentView === 'zazim' ||
+              (event.target && event.target.closest && event.target.closest('#zazimOption'))) {
+            zzUnlockAudio();
+          }
+        });
+
         function zzHebrewDuration(totalSeconds) {
           if (totalSeconds < 60) return hebrewNumber(totalSeconds);
           var minutes = Math.floor(totalSeconds / 60);
@@ -3663,6 +3780,7 @@
           zzUpdateWake();
           if (!zz.finishedSpoken) {
             zz.finishedSpoken = true;
+            zzChime();
             speak('הזמן נגמר! כל הכבוד');
           }
           zzCelebrate();
@@ -3680,7 +3798,9 @@
             if (remaining !== run.remaining) {
               run.remaining = remaining;
               zzRenderTimer();
-              if (zz.lastSpoken !== remaining && (remaining <= 60 || remaining % 60 === 0)) {
+              if (remaining <= 3) zzBeep(700, 0.14, 0, 0.15);
+              if (zz.lastSpoken !== remaining &&
+                  (remaining <= 10 || remaining % 10 === 0 || remaining % 60 === 0)) {
                 zz.lastSpoken = remaining;
                 speak(zzHebrewDuration(remaining));
               }
@@ -3710,6 +3830,9 @@
           window.scrollTo({ top: 0, behavior: 'auto' });
           zzStartTick();
           zzUpdateWake();
+          zzUnlockAudio();
+          zzBeep(660, 0.13, 0, 0.15);
+          zzBeep(990, 0.18, 0.15, 0.15);
           speak('מתחילים! ' + exercise.name + ', ' + zzHebrewDuration(duration) + (duration < 60 ? ' שניות' : ''));
         }
         function zzPauseTimer() {
@@ -3729,6 +3852,8 @@
           run.endsAt = Date.now() + run.remaining * 1000;
           run.status = 'running';
           zz.lastSpoken = run.remaining;
+          zzUnlockAudio();
+          zzBeep(880, 0.12, 0, 0.14);
           zzRenderTimer();
           zzStartTick();
           zzUpdateWake();
@@ -3783,10 +3908,33 @@
         });
         $('zzStartBtn').addEventListener('click', zzStartTimer);
         $('zzVoiceBtn').addEventListener('click', function () {
-          var ok = speak('שלום! הקול עובד. מוכנים לזוז?');
-          if (!ok) {
-            zz.notice = 'הקול לא זמין במכשיר הזה, אבל הטיימר עובד כרגיל.';
-            zzRenderHome();
+          zzUnlockAudio();
+          zzBeep(880, 0.14, 0, 0.16);
+          var status = $('zzVoiceStatus');
+          status.dataset.locked = '1';
+          status.hidden = false;
+          var runTest = function () {
+            zzRefreshVoices();
+            if (!('speechSynthesis' in window)) {
+              status.textContent = 'הדפדפן הזה לא תומך בקריינות, אבל שמעתם צפצוף? צלילי הספירה והסיום יעבדו 🔊';
+              return;
+            }
+            if (zzVoice.loaded && !zzVoice.hebrew) {
+              /* A non-Hebrew voice cannot read Hebrew letters, so say it in
+                 Latin letters to prove the sound itself works. */
+              speak('Shalom Yoav! Hakol oved. Muchanim lazuz?');
+              status.textContent = 'אין קול עברי במחשב הזה, אז הקריינות בקול אחר — אבל צלילי הספירה והסיום יישמעו תמיד 🔊';
+            } else {
+              speak('שלום יואב! הקול עובד. מוכנים לזוז?');
+              status.textContent = 'משמיע עכשיו… אם לא שומעים, בדקו שהרמקולים פועלים והווליום לא על שקט 🔊';
+            }
+          };
+          zzRefreshVoices();
+          if (('speechSynthesis' in window) && !zzVoice.loaded) {
+            status.textContent = 'בודק קול… 🔊';
+            setTimeout(runTest, 450);
+          } else {
+            runTest();
           }
         });
         $('zzPauseBtn').addEventListener('click', zzPauseTimer);
@@ -3943,6 +4091,7 @@
               '</div>' +
               '<div class="zz-video-status" id="zzVideoStatus" hidden>עמדו כך שכל הגוף נראה במצלמה 👀</div>' +
               '</div>' +
+              '<p class="zz-hint">🔒 המצלמה רק בודקת תנועה על המכשיר — לא נשמרת תמונה ולא נשלח וידאו לשום מקום.</p>' +
               '<div class="zz-row-2">' +
               '<button type="button" class="zz-pause-btn" data-zz-action="exit">⏹ עצירה ויציאה</button>' +
               '<button type="button" class="zz-plain-btn" data-zz-action="manual">✋ ספירה ידנית</button>' +
@@ -3952,6 +4101,7 @@
           }
 
           if (phase === 'manual') {
+            var hasPreview = !!(zzCam.stream && zzCam.stream.getVideoTracks().some(function (t) { return t.readyState === 'live'; }));
             body.innerHTML =
               '<div class="zz-card">' +
               '<span class="zz-card-emoji" aria-hidden="true">' + exercise.emoji + '</span>' +
@@ -3960,11 +4110,22 @@
               '<p class="zz-card-sub">' + exercise.instruction + '</p>' +
               zzCounterHtml() +
               '</div>' +
-              (zzCam.message ? '<p class="zz-manual-msg" role="status">' + zzCam.message + '</p>' : '') +
+              (zzCam.message ? '<p class="zz-manual-msg" role="alert">' + zzCam.message + '</p>' : '') +
+              (hasPreview
+                ? '<div class="zz-video-box" id="zzVideoBox" style="aspect-ratio:' + zzCam.aspect + ';width:min(100%, calc(52dvh * ' + zzCam.aspect + '))">' +
+                  '<video id="zzVideo" playsinline muted autoplay aria-label="תצוגת המצלמה שלכם"></video>' +
+                  '<div class="zz-video-status">המצלמה פתוחה — סופרים ידנית ✋</div>' +
+                  '</div>' +
+                  '<p class="zz-hint">🔒 המצלמה רק בודקת תנועה על המכשיר — לא נשמרת תמונה ולא נשלח וידאו לשום מקום.</p>'
+                : '') +
               '<button type="button" class="zz-big-count-btn" data-zz-action="count">עשיתי אחד! ➕</button>' +
               '<div class="zz-row-2" style="margin-top:12px">' +
               '<button type="button" class="zz-plain-btn" data-zz-action="minus"' + (zzCam.count === 0 ? ' disabled' : '') + '>↩️ טעות, אחד פחות</button>' +
-              '<button type="button" class="zz-plain-btn" data-zz-action="open-camera">📸 נסו מצלמה</button>' +
+              '<button type="button" class="zz-plain-btn" data-zz-action="open-camera">' +
+              (zzCam.message
+                ? (hasPreview ? '🔄 נסה שוב את הספירה החכמה' : '🔄 נסה שוב לפתוח מצלמה')
+                : '📸 פותחים מצלמה') +
+              '</button>' +
               '</div>' +
               '<button type="button" class="zz-stop-btn" data-zz-action="exit">⏹ עצירה ויציאה</button>';
             zzUpdateCounter();
@@ -4013,6 +4174,7 @@
             reps: challenge.target,
             difficulty: challenge.difficulty
           });
+          zzChime();
           speak('סיימתם! כל הכבוד! קיבלתם כוכב');
           zzCelebrate();
           zzRenderCamera();
@@ -4022,6 +4184,7 @@
         function zzIncrement() {
           if (!zzCam.challenge) return;
           zzCam.count += 1;
+          zzBeep(880, 0.1, 0, 0.15);
           if (zzCam.count >= zzCam.challenge.target) {
             zzFinishChallenge();
           } else {
@@ -4031,11 +4194,21 @@
             if (minus) minus.disabled = false;
           }
         }
-        function zzGoManual(why) {
-          zzStopCamera();
+        function zzGoManual(why, keepPreview) {
+          zzStopDetection();
+          if (!(keepPreview && zzCam.stream)) {
+            if (zzCam.stream) {
+              zzCam.stream.getTracks().forEach(function (track) { track.stop(); });
+              zzCam.stream = null;
+            }
+          }
           zzCam.message = why;
           zzCam.phase = 'manual';
           zzRenderCamera();
+          if (keepPreview && zzCam.stream) {
+            var video = $('zzVideo');
+            if (video) zzAttachStream(video, zzCam.stream);
+          }
           zzUpdateWake();
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
@@ -4045,6 +4218,7 @@
           if (!btn || btn.disabled) return;
           var action = btn.getAttribute('data-zz-action');
           if (action === 'level') {
+            zzUnlockAudio();
             var difficulty = btn.getAttribute('data-zz-level');
             zzCamResetRun();
             zzCam.lastDifficulty = difficulty;
@@ -4053,6 +4227,9 @@
             zzRenderCamera();
             window.scrollTo({ top: 0, behavior: 'auto' });
           } else if (action === 'open-camera') {
+            zzUnlockAudio();
+            zzBeep(660, 0.12, 0, 0.14);
+            speak('פותחים מצלמה');
             zzStartCamera();
           } else if (action === 'manual') {
             zzGoManual(zzCam.phase === 'live' || zzCam.phase === 'starting'
@@ -4227,11 +4404,14 @@
           });
           return zzPoseLoading;
         }
-        function zzStopCamera() {
+        function zzStopDetection() {
           zzCam.generation += 1;
           if (zzCam.rafId !== null) cancelAnimationFrame(zzCam.rafId);
           zzCam.rafId = null;
           zzCam.sending = false;
+        }
+        function zzStopCamera() {
+          zzStopDetection();
           if (zzCam.stream) {
             zzCam.stream.getTracks().forEach(function (track) { track.stop(); });
             zzCam.stream = null;
@@ -4245,65 +4425,138 @@
           var status = $('zzVideoStatus');
           if (status) status.textContent = seen ? 'רואים אתכם! קדימה 💪' : 'עמדו כך שכל הגוף נראה במצלמה 👀';
         }
+        function zzWithTimeout(promise, ms) {
+          return Promise.race([
+            promise,
+            new Promise(function (resolve, reject) {
+              setTimeout(function () { reject(new Error('timeout')); }, ms);
+            })
+          ]);
+        }
+        function zzCameraErrorMessage(err) {
+          var name = err && err.name ? err.name : '';
+          if (name === 'NotAllowedError' || name === 'SecurityError') {
+            return 'המצלמה חסומה בדפדפן 🙈 לחצו על סמל המצלמה או המנעול ליד שורת הכתובת למעלה, בחרו "אישור" למצלמה, ואז לחצו "נסה שוב". בינתיים אפשר לספור ידנית כאן ✋';
+          }
+          if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+            return 'לא נמצאה מצלמה במחשב הזה 📷 אם יש מצלמה מחוברת, בדקו שהיא מחוברת ולחצו "נסה שוב". בינתיים סופרים ידנית כאן ✋';
+          }
+          if (name === 'NotReadableError' || name === 'AbortError') {
+            return 'המצלמה תפוסה כנראה על ידי תוכנה אחרת (כמו Zoom או Teams) 📷 סגרו אותה ולחצו "נסה שוב". בינתיים סופרים ידנית כאן ✋';
+          }
+          return 'המצלמה לא נפתחה 📷 בדקו שהיא מאושרת בסרגל הכתובת ולחצו "נסה שוב". בינתיים סופרים ידנית כאן ✋';
+        }
+        function zzAttachStream(video, stream) {
+          video.muted = true;
+          video.playsInline = true;
+          video.autoplay = true;
+          video.setAttribute('muted', '');
+          video.setAttribute('playsinline', '');
+          video.setAttribute('autoplay', '');
+          if (video.srcObject !== stream) video.srcObject = stream;
+          var updateBox = function () {
+            if (video.videoWidth > 0 && video.videoHeight > 0) {
+              zzCam.aspect = video.videoWidth / video.videoHeight;
+              var box = $('zzVideoBox');
+              if (box) {
+                box.style.aspectRatio = String(zzCam.aspect);
+                box.style.width = 'min(100%, calc(52dvh * ' + zzCam.aspect + '))';
+              }
+            }
+          };
+          video.addEventListener('loadedmetadata', updateBox);
+          updateBox();
+          var playPromise = video.play();
+          if (playPromise && playPromise.catch) {
+            playPromise.catch(function () {
+              video.addEventListener('click', function () { video.play().catch(function () {}); }, { once: true });
+            });
+          }
+          return updateBox;
+        }
         async function zzStartCamera() {
           if (!zzCam.challenge) return;
+          zzUnlockAudio();
           zzCam.message = '';
           zzCam.phase = 'starting';
           zzCam.detector = zzFreshDetector();
           zzCam.seen = false;
+          /* Reuse a live stream (e.g. retry after detection failed) instead
+             of asking again — a second request while the first stream is
+             open fails on Windows. */
+          var existing = (zzCam.stream && zzCam.stream.getVideoTracks().some(function (t) { return t.readyState === 'live'; }))
+            ? zzCam.stream : null;
+          if (zzCam.stream && !existing) zzCam.stream = null;
+          zzStopDetection();
+          var generation = zzCam.generation;
+          function stale() { return zzCam.generation !== generation; }
           zzRenderCamera();
           zzUpdateWake();
           window.scrollTo({ top: 0, behavior: 'auto' });
-          var generation = zzCam.generation + 1;
-          zzCam.generation = generation;
-          function stale() { return zzCam.generation !== generation; }
 
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            zzGoManual('המצלמה לא זמינה במכשיר הזה. לא נורא — סופרים ידנית! ✋');
-            return;
+          var stream = existing;
+          if (!stream) {
+            if (window.isSecureContext === false) {
+              zzGoManual('המצלמה עובדת רק בכתובת מאובטחת (https). פתחו את האתר בכתובת הרגילה שלו ולחצו "נסה שוב" — ובינתיים סופרים ידנית כאן ✋');
+              return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+              zzGoManual('הדפדפן הזה לא תומך במצלמה 📷 נסו Chrome מעודכן, או ספרו ידנית כאן ✋');
+              return;
+            }
+            var attempts = [
+              { video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+              { video: true, audio: false }
+            ];
+            var lastError = null;
+            for (var a = 0; a < attempts.length && !stream; a++) {
+              try {
+                stream = await navigator.mediaDevices.getUserMedia(attempts[a]);
+              } catch (err) {
+                lastError = err;
+                var errName = err && err.name ? err.name : '';
+                var retryable = errName === 'OverconstrainedError' ||
+                  errName === 'NotReadableError' || errName === 'TypeError';
+                if (!retryable) break;
+              }
+            }
+            if (!stream) {
+              if (!stale()) zzGoManual(zzCameraErrorMessage(lastError));
+              return;
+            }
+            if (stale()) {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              return;
+            }
+            zzCam.stream = stream;
           }
-          var stream;
-          try {
-            stream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
-              audio: false
-            });
-          } catch (err) {
-            if (stale()) return;
-            var name = err && err.name ? err.name : '';
-            zzGoManual(
-              name === 'NotAllowedError'
-                ? 'המצלמה לא אושרה, אז היא לא נפתחה. אפשר לאשר בהגדרות, או פשוט לספור ידנית כאן ✋'
-                : name === 'NotFoundError' || name === 'OverconstrainedError'
-                  ? 'לא נמצאה מצלמה במכשיר הזה. סופרים ידנית! ✋'
-                  : 'המצלמה לא נפתחה. סופרים ידנית! ✋'
-            );
-            return;
-          }
-          if (stale()) {
-            stream.getTracks().forEach(function (t) { t.stop(); });
-            return;
-          }
-          zzCam.stream = stream;
+
           var video = $('zzVideo');
           if (!video) {
-            zzGoManual('משהו השתבש עם המצלמה. סופרים ידנית! ✋');
+            zzGoManual('משהו השתבש עם המצלמה. סופרים ידנית כאן ✋');
             return;
           }
-          video.srcObject = stream;
-          try { await video.play(); } catch (e) { /* frame loop checks readyState */ }
-          if (stale()) return;
-          if (video.videoWidth > 0) {
-            zzCam.aspect = video.videoWidth / video.videoHeight;
-            var box = $('zzVideoBox');
-            if (box) {
-              box.style.aspectRatio = String(zzCam.aspect);
-              box.style.width = 'min(100%, calc(52dvh * ' + zzCam.aspect + '))';
-            }
+          /* Show the live preview immediately — never hide it behind the
+             pose-detection loading, which can be slow or fail. */
+          var updateBox = zzAttachStream(video, stream);
+          if (video.readyState < 1) {
+            await zzWithTimeout(new Promise(function (resolve) {
+              video.addEventListener('loadedmetadata', resolve, { once: true });
+            }), 3000).catch(function () { /* preview may still appear */ });
           }
+          if (stale()) return;
+          updateBox();
+          var overlay = $('zzVideoOverlay');
+          if (overlay) overlay.hidden = true;
+          var status = $('zzVideoStatus');
+          if (status) {
+            status.hidden = false;
+            status.textContent = 'המצלמה עובדת! 📸 מכינים את הספירה החכמה…';
+          }
+          zzBeep(990, 0.12, 0, 0.14);
 
           try {
-            var PoseCtor = await zzLoadPose();
+            var PoseCtor = await zzWithTimeout(zzLoadPose(), 20000);
             if (stale()) return;
             if (!zzPose) {
               zzPose = new PoseCtor({
@@ -4340,33 +4593,54 @@
                 if (outcome.counted) zzIncrement();
               });
             }
-            if (zzPose.initialize) await zzPose.initialize();
+            if (zzPose.initialize) await zzWithTimeout(zzPose.initialize(), 20000);
           } catch (e) {
-            if (!stale()) zzGoManual('הזיהוי החכם לא נטען הפעם. סופרים ידנית — זה עדיין נחשב! ✋');
+            zzPose = null;
+            if (!stale()) {
+              zzGoManual('המצלמה עובדת, אבל זיהוי התנועה לא נטען הפעם 🙈 לא נורא — סופרים ידנית כאן, והתצוגה נשארת פתוחה. אפשר גם ללחוץ "נסה שוב" ✋', true);
+            }
             return;
           }
           if (stale()) return;
 
           zzCam.phase = 'live';
-          var overlay = $('zzVideoOverlay');
+          overlay = $('zzVideoOverlay');
           if (overlay) overlay.hidden = true;
-          var status = $('zzVideoStatus');
-          if (status) status.hidden = false;
+          status = $('zzVideoStatus');
+          if (status) {
+            status.hidden = false;
+            status.textContent = 'עמדו כך שכל הגוף נראה במצלמה 👀';
+          }
           zzUpdateWake();
+          zzBeep(660, 0.12, 0, 0.14);
+          zzBeep(990, 0.16, 0.14, 0.14);
           speak(zzCam.challenge.exercise.name + '! עשו ' + hebrewNumber(zzCam.challenge.target) + '. קדימה!');
 
           var lastVideoTime = -1;
+          var sendErrors = 0;
+          var lastPlayTry = 0;
           var loop = function () {
             if (zzCam.generation !== generation) return;
             zzCam.rafId = requestAnimationFrame(loop);
             var v = $('zzVideo');
-            if (!v || v.readyState < 2 || v.currentTime === lastVideoTime || zzCam.sending) return;
+            if (!v) return;
+            if (v.paused && v.readyState >= 2 && performance.now() - lastPlayTry > 1000) {
+              lastPlayTry = performance.now();
+              var pp = v.play();
+              if (pp && pp.catch) pp.catch(function () {});
+            }
+            if (v.readyState < 2 || v.currentTime === lastVideoTime || zzCam.sending) return;
             lastVideoTime = v.currentTime;
             zzCam.sending = true;
             zzPose.send({ image: v }).then(function () {
               zzCam.sending = false;
+              sendErrors = 0;
             }).catch(function () {
               zzCam.sending = false;
+              sendErrors += 1;
+              if (sendErrors >= 6 && zzCam.generation === generation) {
+                zzGoManual('זיהוי התנועה נתקע, אז עברנו לספירה ידנית 🙈 המצלמה נשארת פתוחה — לחצו על הכפתור אחרי כל חזרה ✋', true);
+              }
             });
           };
           zzCam.rafId = requestAnimationFrame(loop);
